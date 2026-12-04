@@ -1,0 +1,139 @@
+# Data files
+
+Everything is stored under `data/` (or wherever `data_dir` points). All records are UTF-8 JSON, pretty-printed so you can read and edit them by hand.
+
+## Layout
+
+```
+data/
+├── .htaccess                      Blocks web access (created automatically)
+├── admin.json                     Admin password hash
+├── events/
+│   └── <event>/
+│       ├── event.json
+│       └── items/
+│           └── <item>/
+│               ├── item.json
+│               ├── feedback.json        (once someone leaves feedback)
+│               ├── feedback.json.lock   (lock file, safe to ignore)
+│               ├── primary.jpg          (dish photo; .png/.webp/.gif possible)
+│               └── label.jpg            (ingredients photo, optional)
+├── trash/                         Deleted events and dishes
+└── logs/
+    └── mail.log                   Every email attempt
+```
+
+## `admin.json`
+
+```json
+{
+    "password_hash": "$2y$10$...",
+    "created": 1796341950
+}
+```
+
+| Field | Description |
+|---|---|
+| `password_hash` | Output of PHP `password_hash()`. |
+| `created` | Unix timestamp. |
+
+## `event.json`
+
+```json
+{
+    "name": "Winter Solstice Potluck",
+    "description": "Bring a dish to share.",
+    "date": "2026-12-21",
+    "location": "Community Hall",
+    "open": true,
+    "id": "qndfb838pugb",
+    "created": 1796341960,
+    "updated": 1796342100
+}
+```
+
+| Field | Description |
+|---|---|
+| `id` | 12 random characters. Also the folder name and the URL segment. |
+| `name` | Required. Up to 150 characters. |
+| `description` | Optional. Up to 4000 characters, shown with line breaks. |
+| `date` | Optional. `YYYY-MM-DD` or empty. |
+| `location` | Optional. Up to 200 characters. |
+| `open` | `true` while new dishes are accepted. |
+| `created`, `updated` | Unix timestamps. `updated` appears after the first edit. |
+
+## `item.json`
+
+```json
+{
+    "name": "Lemon bars",
+    "brought_by": "Alex",
+    "email": "alex@example.com",
+    "ingredients": "Flour, butter, sugar, eggs, lemons",
+    "description": "Best served cold.",
+    "contains": ["milk", "eggs", "wheat"],
+    "suitable": ["vegetarian"],
+    "id": "k7m2qx",
+    "event": "qndfb838pugb",
+    "photo": "primary.jpg",
+    "label_photo": null,
+    "edit_token": "144bd694d4adfceec2a902c5b94675fc",
+    "created": 1796341970,
+    "updated": 1796341970
+}
+```
+
+| Field | Description |
+|---|---|
+| `id` | The label ID from the URL. Also the folder name. |
+| `event` | ID of the parent event. |
+| `name` | Required. Up to 120 characters. |
+| `brought_by` | Required. Up to 120 characters. |
+| `email` | Required. Never shown publicly. |
+| `ingredients` | Optional. Up to 3000 characters. |
+| `description` | Optional. Up to 1000 characters. |
+| `contains` | Keys from the `allergens` config list. |
+| `suitable` | Keys from the `diets` config list. |
+| `photo` | File name of the dish photo in the same folder. |
+| `label_photo` | File name of the ingredients photo, or `null`. |
+| `edit_token` | 32 hex characters. Anyone holding it can edit the dish. |
+| `created`, `updated` | Unix timestamps. |
+
+## `feedback.json`
+
+An array, one entry per email address:
+
+```json
+[
+    {
+        "name": "Bob",
+        "email": "bob@example.com",
+        "rating": 4,
+        "message": "Perfectly tart!",
+        "created": 1796341980,
+        "id": "u6gdkvny"
+    }
+]
+```
+
+| Field | Description |
+|---|---|
+| `id` | 8 random characters. |
+| `name` | Up to 80 characters. Shown to the cook and the admin. |
+| `email` | Shown to the admin only. Matched case-insensitively; a second submission from the same address replaces the first. |
+| `rating` | Integer, 1 to 5. Counted in the public average. |
+| `message` | Optional. Up to 2000 characters. Shown to the cook and the admin. |
+| `created` | Unix timestamp of the latest submission. |
+
+## Trash folder names
+
+```
+<YYYYMMDD-HHMMSS>-event-<event>-<random>
+<YYYYMMDD-HHMMSS>-item-<event>-<item>-<random>
+```
+
+The folder contents are unchanged from when they were live. See [Back up, restore and recover](../how-to/backup-and-restore.md).
+
+## `mail.log`
+
+One line per attempt: an ISO 8601 timestamp, then `sent to`, `FAILED to` or `NOT SENT to`, the recipient, and the subject or error.

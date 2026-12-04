@@ -1,0 +1,61 @@
+# How to run a live event
+
+This guide covers the admin tasks before, during and after a potluck. It assumes the app is deployed and email works.
+
+## Before the event
+
+### Create the event
+
+1. Go to `/admin` and log in.
+2. Under **Create an event**, enter the name, and optionally the date, location and description.
+3. Select **Create event**.
+
+### Share the event link
+
+On the event's admin page, copy the **Event link** and share it however you invite people. The QR code next to it is handy for a sign at the entrance or near the food.
+
+### Print QR labels
+
+1. Under **QR labels for dishes**, choose how many labels you need. Print a few more than the number of guests you expect.
+2. Select **Make label sheet**, then **Print**. Each page holds 12 labels on US Letter.
+3. Cut them apart and leave them, with tape or tent cards, at the food table.
+
+Every sheet gets new, unused IDs, so you can print extra sheets at any time.
+
+> Check `base_url` in your config before printing. The QR codes contain full URLs, so labels printed with the wrong address won't work.
+
+### Put up instructions
+
+A small sign helps: "Brought a dish? Take a label, put it next to your food, and scan it with your phone camera."
+
+## During the event
+
+### Help a guest who lost their edit link
+
+In the **Dishes** table, select **Resend link** next to their dish. If email fails, the app shows the link so you can pass it on yourself.
+
+### Fix a mistake in someone's listing
+
+Select **Edit** next to the dish. As the admin, you can change any field or photo without the cook's link.
+
+### Remove a duplicate or test dish
+
+Select **Remove** next to the dish and confirm. The dish moves to `data/trash/`.
+
+### Two people scanned the same label
+
+The first to submit gets the label. The second is taken to the first person's dish with a message asking them to grab a fresh label. Their form isn't saved, so they'll need to fill it in again on the new label.
+
+### Delete inappropriate feedback
+
+Open the dish's **Edit** page. Each feedback entry has a **Delete feedback** link.
+
+## After the event
+
+### Stop new submissions
+
+On the event's admin page, untick **Accepting new dishes** and save. Leftover labels then show "no longer accepting new dishes" instead of the form. Existing dishes stay visible, and people can still leave feedback.
+
+### Keep or remove the event
+
+Events stay up until you delete them, so guests can look up recipes and cooks can keep reading feedback. When you're done, select **Delete event** at the bottom of its admin page. It moves to `data/trash/`.

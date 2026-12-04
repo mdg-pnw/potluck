@@ -1,0 +1,12 @@
+# Runtime data: events, dishes, photos, feedback, admin password hash
+/data/
+
+# Local configuration (may contain SMTP credentials)
+/app/config.php
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
