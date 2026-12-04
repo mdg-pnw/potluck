@@ -16,7 +16,7 @@ On the event's admin page, copy the **Event link** and share it however you invi
 
 ### Print QR labels
 
-1. Under **QR labels for dishes**, choose how many labels you need. Print a few more than the number of guests you expect.
+1. Under **QR labels for contributions**, choose how many labels you need. Print a few more than the number of guests you expect.
 2. Select **Make label sheet**, then **Print**. Each page holds 12 labels on US Letter.
 3. Cut them apart and leave them, with tape or tent cards, at the food table.
 
@@ -26,7 +26,7 @@ Every sheet gets new, unused IDs, so you can print extra sheets at any time.
 
 If you'd rather print on sticker sheets or design your own labels, download the QR codes as plain images instead:
 
-1. Under **QR labels for dishes**, choose how many you need and select **Download QR codes (.zip)**.
+1. Under **QR labels for contributions**, choose how many you need and select **Download QR codes (.zip)**.
 2. A label sheet opens in a new tab and the download starts. The zip holds one image per code, named after its label ID, plus `urls.csv` listing every ID and the address it points to.
 3. To pick a different format, use **Download just the QR codes** on that page. The options are PNG at 300, 600 or 1200 pixels, or SVG, which scales to any size without blurring.
 
@@ -36,36 +36,36 @@ Each image includes the white border that scanners need, and nothing else. If yo
 
 ### Put up instructions
 
-A small sign helps: "Brought a dish? Take a label, put it next to your food, and scan it with your phone camera."
+A small sign helps: "Brought something to share? Take a label, put it next to what you brought, and scan it with your phone camera."
 
 ## During the event
 
 ### Help a guest who lost their edit link
 
-In the **Dishes** table, select **Resend link** next to their dish. If email fails, the app shows the link so you can pass it on yourself.
+In the **Contributions** table, select **Resend link** next to their contribution. If email fails, the app shows the link so you can pass it on yourself.
 
 ### Fix a mistake in someone's listing
 
-Select **Edit** next to the dish. As the admin, you can change any field or photo without the cook's link.
+Select **Edit** next to the contribution. As the admin, you can change any field or photo without the contributor's link.
 
-### Remove a duplicate or test dish
+### Remove a duplicate or test contribution
 
-Select **Remove** next to the dish and confirm. The dish moves to `data/trash/`.
+Select **Remove** next to the contribution and confirm. The contribution moves to `data/trash/`.
 
 ### Two people scanned the same label
 
-The first to submit gets the label. The second is taken to the first person's dish with a message asking them to grab a fresh label. Their form isn't saved, so they'll need to fill it in again on the new label.
+The first to submit gets the label. The second is taken to the first person's contribution with a message asking them to grab a fresh label. Their form isn't saved, so they'll need to fill it in again on the new label.
 
 ### Delete inappropriate feedback
 
-Open the dish's **Edit** page. Each feedback entry has a **Delete feedback** link.
+Open the contribution's **Edit** page. Each feedback entry has a **Delete feedback** link.
 
 ## After the event
 
 ### Stop new submissions
 
-On the event's admin page, untick **Accepting new dishes** and save. Leftover labels then show "no longer accepting new dishes" instead of the form. Existing dishes stay visible, and people can still leave feedback.
+On the event's admin page, untick **Accepting new contributions** and save. Leftover labels then show "no longer accepting new contributions" instead of the form. Existing contributions stay visible, and people can still leave feedback.
 
 ### Keep or remove the event
 
-Events stay up until you delete them, so guests can look up recipes and cooks can keep reading feedback. When you're done, select **Delete event** at the bottom of its admin page. It moves to `data/trash/`.
+Events stay up until you delete them, so guests can look up recipes and contributors can keep reading feedback. When you're done, select **Delete event** at the bottom of its admin page. It moves to `data/trash/`.

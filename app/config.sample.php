@@ -11,7 +11,7 @@ return [
     // Example: 'https://potluck.example.com' or 'https://example.com/potluck'
     'base_url' => '',
 
-    // Where events, dishes, photos and feedback are stored. Keep it outside the
+    // Where events, contributions, photos and feedback are stored. Keep it outside the
     // web root if you can; the bundled .htaccess blocks it either way.
     'data_dir' => __DIR__ . '/../data',
 
@@ -22,7 +22,7 @@ return [
     'max_upload_mb' => 15,
     'max_image_px'  => 1600,
 
-    // Checkbox lists on the dish form. Keys are stored in the records,
+    // Checkbox lists on the contribution form. Keys are stored in the records,
     // labels are what people see. Add, remove or reword freely, but avoid
     // renaming keys after an event has started.
     'allergens' => [
@@ -58,7 +58,7 @@ return [
         'smtp_user'   => '',      // usually the full mailbox address
         'smtp_pass'   => '',
 
-        // Email the cook when someone leaves feedback on their dish.
+        // Email the contributor when someone leaves feedback on their contribution.
         'notify_owner_on_feedback' => true,
     ],
 ];

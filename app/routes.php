@@ -6,11 +6,11 @@ declare(strict_types=1);
  *   /                                   landing page
  *   /admin                              first-run setup, login, event list, create event
  *   /admin/logout
- *   /admin/event/<event>                event details, dishes, delete
+ *   /admin/event/<event>                event details, contributions, delete
  *   /admin/event/<event>/labels         printable QR label sheet
- *   /<event>                            public list of dishes
- *   /<event>/<item>                     new: dish form / existing: dish page + feedback form
- *   /<event>/<item>/edit?t=<token>      cook's private edit page (admins need no token)
+ *   /<event>                            public list of contributions
+ *   /<event>/<item>                     new: contribution form / existing: contribution page + feedback form
+ *   /<event>/<item>/edit?t=<token>      contributor's private edit page (admins need no token)
  *   /<event>/<item>/media/primary|label photo files
  */
 

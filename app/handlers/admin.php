@@ -154,7 +154,7 @@ function admin_event(array $event, string $method): never
     ]);
 }
 
-/** Printable sheet of QR labels, each pointing at a fresh, unused dish URL. */
+/** Printable sheet of QR labels, each pointing at a fresh, unused contribution URL. */
 function admin_labels(array $event): never
 {
     $count = max(1, min(120, (int) ($_GET['count'] ?? 24)));

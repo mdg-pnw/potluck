@@ -72,7 +72,7 @@ The included `.htaccess` handles everything. Make sure that:
 - `mod_rewrite` is enabled, and
 - the site allows overrides (`AllowOverride All`, or at least `FileInfo Options Indexes`).
 
-**Subfolder installs:** if dish links return 404, open `.htaccess` and uncomment `RewriteBase`, setting it to your folder:
+**Subfolder installs:** if contribution links return 404, open `.htaccess` and uncomment `RewriteBase`, setting it to your folder:
 
 ```apache
 RewriteBase /potluck/

@@ -1,4 +1,4 @@
-# Runtime data: events, dishes, photos, feedback, admin password hash
+# Runtime data: events, contributions, photos, feedback, admin password hash
 /data/
 
 # Local configuration (may contain SMTP credentials)

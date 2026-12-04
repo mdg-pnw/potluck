@@ -10,31 +10,31 @@ $diets = (array) cfg('diets', []);
     <div class="desc"><?= nl2br(h($event['description'])) ?></div>
   <?php endif ?>
   <?php if (!empty($event['open'])): ?>
-    <p class="hint">Brought a dish? Take a QR label from the food table, put it next to your dish, and scan it with your phone camera to add it here.</p>
+    <p class="hint">Brought something to share? Take a QR label from the food table, put it next to what you brought, and scan it with your phone camera to add it here.</p>
   <?php endif ?>
 </section>
 
 <?php if (!$items): ?>
-  <p class="empty">No dishes yet. Check back once people start arriving!</p>
+  <p class="empty">No contributions yet. Check back once people start arriving!</p>
 <?php else: ?>
   <details class="filters">
     <summary>Filter by allergens and diet</summary>
     <div class="chips">
-      <span class="chips-label">Hide dishes that contain:</span>
+      <span class="chips-label">Hide contributions that contain:</span>
       <?php foreach ($allergens as $k => $label): ?>
         <label class="chip"><input type="checkbox" data-filter="avoid" value="<?= h($k) ?>"> <?= h($label) ?></label>
       <?php endforeach ?>
     </div>
     <div class="chips">
-      <span class="chips-label">Only show dishes that are:</span>
+      <span class="chips-label">Only show contributions that are:</span>
       <?php foreach ($diets as $k => $label): ?>
         <label class="chip"><input type="checkbox" data-filter="need" value="<?= h($k) ?>"> <?= h($label) ?></label>
       <?php endforeach ?>
     </div>
-    <p class="small">Allergen details come from whoever brought each dish. If you have a serious allergy, check the ingredients photo and ask the cook.</p>
+    <p class="small">Allergen details come from each contributor. If you have a serious allergy, check the ingredients photo and ask the contributor.</p>
   </details>
 
-  <p class="count"><span id="shown-count"><?= count($items) ?></span> of <?= count($items) ?> dishes</p>
+  <p class="count"><span id="shown-count"><?= count($items) ?></span> of <?= count($items) ?> contributions</p>
   <div class="grid" id="items">
     <?php foreach ($items as $it): ?>
       <a class="card" href="<?= url("{$event['id']}/{$it['id']}") ?>"
@@ -61,5 +61,5 @@ $diets = (array) cfg('diets', []);
       </a>
     <?php endforeach ?>
   </div>
-  <p id="no-match" class="empty" hidden>No dishes match those filters.</p>
+  <p id="no-match" class="empty" hidden>No contributions match those filters.</p>
 <?php endif ?>

@@ -18,19 +18,19 @@ To back up on a schedule, put that command in a cron job and copy the archive so
 2. Replace the `data/` folder (and `app/config.php`) with the backed-up copies.
 3. Check that the PHP user can still write to `data/`.
 
-## Restore a deleted dish or event
+## Restore a deleted contribution or event
 
 Deleting from the admin pages moves folders into `data/trash/` with a timestamped name:
 
 ```
-data/trash/20261203-155309-item-<event>-<dish>-aet9
+data/trash/20261203-155309-item-<event>-<contribution>-aet9
 data/trash/20261203-160012-event-<event>-hsum
 ```
 
-To restore a dish, move its folder back and rename it to the dish ID:
+To restore a contribution, move its folder back and rename it to the contribution ID:
 
 ```sh
-mv data/trash/20261203-155309-item-<event>-<dish>-aet9 data/events/<event>/items/<dish>
+mv data/trash/20261203-155309-item-<event>-<contribution>-aet9 data/events/<event>/items/<contribution>
 ```
 
 To restore an event:
@@ -43,7 +43,7 @@ The trash is never emptied automatically. Delete old entries yourself when you'r
 
 ## Reset the admin password
 
-Delete `data/admin.json`, then visit `/admin`. You'll be asked to choose a new password. Events and dishes aren't affected.
+Delete `data/admin.json`, then visit `/admin`. You'll be asked to choose a new password. Events and contributions aren't affected.
 
 Do this when you can visit `/admin` straight away, because anyone who opens it first can set the password.
 

@@ -3,7 +3,7 @@ $allergens = (array) cfg('allergens', []);
 $diets = (array) cfg('diets', []);
 $err = fn($k) => isset($errors[$k]) ? '<p class="error">' . h($errors[$k]) . '</p>' : '';
 ?>
-<p class="back"><a href="<?= url($event['id']) ?>">← All dishes</a></p>
+<p class="back"><a href="<?= url($event['id']) ?>">← All contributions</a></p>
 
 <article class="panel item">
   <?php if ($src = media_url($item, 'primary')): ?>
@@ -25,7 +25,7 @@ $err = fn($k) => isset($errors[$k]) ? '<p class="error">' . h($errors[$k]) . '</
   <?php if (!empty($item['contains'])): ?>
     <p class="contains"><strong>Contains:</strong> <?= h(label_list($item['contains'], $allergens)) ?></p>
   <?php else: ?>
-    <p class="small">No allergens were checked for this dish. Ask the cook if you're unsure.</p>
+    <p class="small">No allergens were checked for this contribution. Ask the contributor if you're unsure.</p>
   <?php endif ?>
 
   <?php if (!empty($item['description'])): ?>
@@ -70,10 +70,10 @@ $err = fn($k) => isset($errors[$k]) ? '<p class="error">' . h($errors[$k]) . '</
       <span class="small">Only the organizer can see this. It's never shown or shared.</span>
       <?= $err('fb_email') ?>
     </label>
-    <label class="field">Message for the cook (optional)
+    <label class="field">Message for the contributor (optional)
       <textarea name="fb_message" rows="3" maxlength="2000"><?= h($old['fb_message'] ?? '') ?></textarea>
     </label>
-    <p class="small">Your star rating counts toward the public average. Your message goes privately to the cook.</p>
+    <p class="small">Your star rating counts toward the public average. Your message goes privately to the contributor.</p>
     <button type="submit">Send feedback</button>
   </form>
 </section>

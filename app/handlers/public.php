@@ -19,7 +19,7 @@ function event_page(array $event): never
     ]);
 }
 
-/** /<event>/<item>: show the dish if it exists, otherwise the "add your dish" form. */
+/** /<event>/<item>: show the contribution if it exists, otherwise the "add your contribution" form. */
 function item_page(array $event, string $itemId, string $method): never
 {
     $item = Store::getItem($event['id'], $itemId);
@@ -31,10 +31,10 @@ function item_page(array $event, string $itemId, string $method): never
         show_item($event, $item);
     }
     if (empty($event['open']) && !is_admin()) {
-        message_page('Not accepting dishes', 'This event is no longer accepting new dishes.', 200, ['event' => $event]);
+        message_page('Not accepting contributions', 'This event is no longer accepting new contributions.', 200, ['event' => $event]);
     }
     render('item_form', [
-        'title'  => 'Add your dish',
+        'title'  => 'Add your contribution',
         'event'  => $event,
         'mode'   => 'create',
         'itemId' => $itemId,
@@ -89,7 +89,7 @@ function collect_item_fields(): array
 function handle_create(array $event, string $itemId): never
 {
     if (empty($event['open']) && !is_admin()) {
-        message_page('Not accepting dishes', 'This event is no longer accepting new dishes.');
+        message_page('Not accepting contributions', 'This event is no longer accepting new contributions.');
     }
     if (post_str('website') !== '') { // honeypot field bots fill in
         redirect($event['id']);
@@ -97,10 +97,10 @@ function handle_create(array $event, string $itemId): never
 
     [$data, $errors] = collect_item_fields();
     if (($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE && !isset($errors['photo'])) {
-        $errors['photo'] = 'Add a photo of your dish.';
+        $errors['photo'] = 'Add a photo of your contribution.';
     }
     $form = fn(array $errors) => render('item_form', [
-        'title' => 'Add your dish', 'event' => $event, 'mode' => 'create',
+        'title' => 'Add your contribution', 'event' => $event, 'mode' => 'create',
         'itemId' => $itemId, 'item' => $data, 'errors' => $errors,
     ]);
     if ($errors) {
@@ -108,7 +108,7 @@ function handle_create(array $event, string $itemId): never
     }
 
     if (!Store::claimItem($event['id'], $itemId)) {
-        flash('info', 'Someone already posted a dish with this label. Grab a fresh label and scan that one.');
+        flash('info', 'Someone already posted a contribution with this label. Grab a fresh label and scan that one.');
         redirect("{$event['id']}/$itemId");
     }
 
@@ -132,9 +132,9 @@ function handle_create(array $event, string $itemId): never
     Store::saveItem($item);
 
     if (send_edit_link($event, $item)) {
-        flash('success', "Thanks! Your dish is posted. We emailed a private link to {$item['email']} so you can edit it and read feedback.");
+        flash('success', "Thanks! Your contribution is posted. We emailed a private link to {$item['email']} so you can edit it and read feedback.");
     } else {
-        flash('warning', "Your dish is posted, but we couldn't send the email. Bookmark this private link to edit your dish and read feedback:", edit_url($item, true));
+        flash('warning', "Your contribution is posted, but we couldn't send the email. Bookmark this private link to edit your contribution and read feedback:", edit_url($item, true));
     }
     redirect("{$event['id']}/$itemId");
 }
@@ -143,11 +143,11 @@ function send_edit_link(array $event, array $item): bool
 {
     $body = "Hi {$item['brought_by']},\n\n"
         . "Thanks for bringing {$item['name']} to {$event['name']}!\n\n"
-        . "Your dish's public page:\n" . abs_url("{$event['id']}/{$item['id']}") . "\n\n"
+        . "Your contribution's public page:\n" . abs_url("{$event['id']}/{$item['id']}") . "\n\n"
         . "Your private link to edit the listing and read feedback (keep this to yourself):\n"
         . edit_url($item, true) . "\n\n"
         . "We won't share your email address or use it for anything else.\n";
-    return Mailer::send($item['email'], "Your dish at {$event['name']}", $body);
+    return Mailer::send($item['email'], "Your contribution to {$event['name']}", $body);
 }
 
 function handle_feedback(array $event, array $item): never
@@ -196,10 +196,10 @@ function handle_feedback(array $event, array $item): never
     redirect("{$event['id']}/{$item['id']}");
 }
 
-/** The cook's private page (or an admin's) for editing a dish and reading feedback. */
+/** The contributor's private page (or an admin's) for editing a contribution and reading feedback. */
 function item_edit(array $event, string $itemId, string $method): never
 {
-    $item = Store::getItem($event['id'], $itemId) ?? not_found("That dish doesn't exist (it may have been removed).");
+    $item = Store::getItem($event['id'], $itemId) ?? not_found("That contribution doesn't exist (it may have been removed).");
     $token = (string) ($_GET['t'] ?? $_POST['t'] ?? '');
     $admin = is_admin();
     if (!$admin && ($token === '' || !hash_equals((string) ($item['edit_token'] ?? ''), $token))) {

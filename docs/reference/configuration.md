@@ -12,8 +12,8 @@ Settings live in `app/config.php`, a PHP file that returns an array. Copy `app/c
 | `timezone` | string | `'America/Los_Angeles'` | Any [PHP timezone](https://www.php.net/manual/en/timezones.php). Affects displayed times and log timestamps. |
 | `max_upload_mb` | int | `15` | Largest accepted photo file, in megabytes. PHP's `upload_max_filesize` also applies. |
 | `max_image_px` | int | `1600` | Longest side of a stored photo. The browser resizes to this before upload, and the server re-encodes anything larger when GD is available. |
-| `allergens` | array | 9 major US allergens | `key => label` list for the "This dish contains" checkboxes and the "Hide dishes that contain" filter. |
-| `diets` | array | Vegetarian, Vegan, Gluten-free, Halal, Kosher | `key => label` list for the "This dish is" checkboxes and the "Only show" filter. |
+| `allergens` | array | 9 major US allergens | `key => label` list for the "This contribution contains" checkboxes and the "Hide contributions that contain" filter. |
+| `diets` | array | Vegetarian, Vegan, Gluten-free, Halal, Kosher | `key => label` list for the "This contribution is" checkboxes and the "Only show" filter. |
 | `mail` | array | see below | Email settings. |
 
 Default `allergens` keys: `milk`, `eggs`, `wheat`, `soy`, `peanuts`, `tree_nuts`, `sesame`, `fish`, `shellfish`.
@@ -31,7 +31,7 @@ Default `diets` keys: `vegetarian`, `vegan`, `gluten_free`, `halal`, `kosher`.
 | `smtp_secure` | string | `'ssl'` | `'ssl'` (implicit TLS, usually port 465), `'tls'` (STARTTLS, usually port 587) or `''` (none). |
 | `smtp_user` | string | `''` | SMTP username. Blank disables SMTP authentication. |
 | `smtp_pass` | string | `''` | SMTP password. |
-| `notify_owner_on_feedback` | bool | `true` | Email the cook whenever someone leaves feedback on their dish. |
+| `notify_owner_on_feedback` | bool | `true` | Email the contributor whenever someone leaves feedback on their contribution. |
 
 ## Settings outside the config file
 

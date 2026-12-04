@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Flat-file storage. One folder per event, one folder per dish:
+ * Flat-file storage. One folder per event, one folder per contribution:
  *
  *   data/events/<eventId>/event.json
  *   data/events/<eventId>/items/<itemId>/item.json
@@ -112,7 +112,7 @@ final class Store
         self::trash(self::eventDir($id), "event-$id");
     }
 
-    /* ---------- items (dishes) ---------- */
+    /* ---------- items (contributions) ---------- */
 
     public static function getItem(string $e, string $i): ?array
     {
@@ -137,7 +137,7 @@ final class Store
         self::writeJson(self::itemDir($item['event'], $item['id']) . '/item.json', $item);
     }
 
-    /** All dishes in an event, oldest first, each with a 'rating' summary. */
+    /** All contributions in an event, oldest first, each with a 'rating' summary. */
     public static function listItems(string $e): array
     {
         $out = [];
@@ -168,7 +168,7 @@ final class Store
     }
 
     /**
-     * Add feedback. One entry per email address per dish: posting again
+     * Add feedback. One entry per email address per contribution: posting again
      * replaces the earlier entry, so one person can't stack the average.
      * Returns true when it replaced an earlier entry.
      */

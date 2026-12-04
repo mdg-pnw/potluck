@@ -18,9 +18,9 @@ Edit the `allergens` and `diets` lists in `app/config.php`. Each entry is `key =
 ],
 ```
 
-- The **key** is what gets saved in each dish's record. Use lowercase letters and underscores.
+- The **key** is what gets saved in each contribution's record. Use lowercase letters and underscores.
 - The **label** is what people see. You can reword it any time.
-- Avoid renaming or removing keys once dishes exist. Dishes that used an old key will no longer show it or match the filter.
+- Avoid renaming or removing keys once contributions exist. Contributions that used an old key will no longer show it or match the filter.
 
 The defaults are the nine major US food allergens. Many countries regulate a different list (the EU and UK have 14, including celery, mustard, lupin, molluscs and sulphites), so adjust to suit your audience.
 
@@ -50,7 +50,7 @@ The messages are in `app/handlers/public.php`:
 - `send_edit_link()` writes the edit-link email.
 - `handle_feedback()` writes the feedback notification.
 
-Both are plain text. Keep the edit link (`edit_url($item, true)`) in both, because cooks rely on it.
+Both are plain text. Keep the edit link (`edit_url($item, true)`) in both, because contributors rely on it.
 
 ## Change photo size limits
 

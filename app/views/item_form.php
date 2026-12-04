@@ -1,5 +1,5 @@
 <?php
-/** Shared by "add your dish" (mode=create) and the edit page (mode=edit). */
+/** Shared by "add your contribution" (mode=create) and the edit page (mode=edit). */
 $allergens = (array) cfg('allergens', []);
 $diets = (array) cfg('diets', []);
 $isEdit = $mode === 'edit';
@@ -12,9 +12,9 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
 <?php endif ?>
 
 <section class="panel">
-  <h1><?= $isEdit ? 'Edit your dish' : 'Tell us about your dish' ?></h1>
+  <h1><?= $isEdit ? 'Edit your contribution' : 'Tell us about your contribution' ?></h1>
   <?php if (!$isEdit): ?>
-    <p>You're adding label <code><?= h($itemId) ?></code> to <strong><?= h($event['name']) ?></strong>. Once you post, anyone who scans this label will see your dish.</p>
+    <p>You're adding label <code><?= h($itemId) ?></code> to <strong><?= h($event['name']) ?></strong>. Once you post, anyone who scans this label will see your contribution.</p>
   <?php elseif ($admin): ?>
     <p class="small">You're editing as the admin. Owner: <?= h($item['brought_by']) ?> &lt;<?= h($item['email']) ?>&gt;</p>
   <?php else: ?>
@@ -40,7 +40,7 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
     </label>
 
     <div class="field">
-      <span>Photo of your dish<?= $isEdit ? '' : ' (required)' ?></span>
+      <span>Photo of your contribution<?= $isEdit ? '' : ' (required)' ?></span>
       <?php if ($isEdit && ($src = media_url($item, 'primary'))): ?>
         <img class="preview" src="<?= h($src) ?>" alt="">
         <span class="small">Choose a new photo only if you want to replace this one.</span>
@@ -62,7 +62,7 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
     </div>
 
     <label class="field">Ingredients (optional)
-      <textarea name="ingredients" rows="3" maxlength="3000" placeholder="Handy for homemade dishes: list what went in."><?= h($item['ingredients'] ?? '') ?></textarea>
+      <textarea name="ingredients" rows="3" maxlength="3000" placeholder="Handy for anything homemade: list what went in."><?= h($item['ingredients'] ?? '') ?></textarea>
     </label>
 
     <label class="field">Anything else people should know? (optional)
@@ -70,7 +70,7 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
     </label>
 
     <fieldset class="field">
-      <legend>This dish contains</legend>
+      <legend>This contribution contains</legend>
       <div class="checks">
         <?php foreach ($allergens as $k => $label): ?>
           <label class="inline"><input type="checkbox" name="contains[]" value="<?= h($k) ?>" <?= $checked('contains', $k) ?>> <?= h($label) ?></label>
@@ -79,7 +79,7 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
     </fieldset>
 
     <fieldset class="field">
-      <legend>This dish is</legend>
+      <legend>This contribution is</legend>
       <div class="checks">
         <?php foreach ($diets as $k => $label): ?>
           <label class="inline"><input type="checkbox" name="suitable[]" value="<?= h($k) ?>" <?= $checked('suitable', $k) ?>> <?= h($label) ?></label>
@@ -93,7 +93,7 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
       <?= $err('email') ?>
     </label>
 
-    <button type="submit"><?= $isEdit ? 'Save changes' : 'Post my dish' ?></button>
+    <button type="submit"><?= $isEdit ? 'Save changes' : 'Post my contribution' ?></button>
   </form>
 </section>
 
@@ -124,11 +124,11 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
 
   <?php if ($admin): ?>
     <section class="panel danger-zone">
-      <form method="post" action="<?= url('admin/event/' . $event['id']) ?>" data-confirm="Remove this dish from the event?">
+      <form method="post" action="<?= url('admin/event/' . $event['id']) ?>" data-confirm="Remove this contribution from the event?">
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="delete_item">
         <input type="hidden" name="item" value="<?= h($itemId) ?>">
-        <button type="submit" class="danger">Remove this dish</button>
+        <button type="submit" class="danger">Remove this contribution</button>
       </form>
     </section>
   <?php endif ?>

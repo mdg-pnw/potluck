@@ -7,7 +7,7 @@ if (!class_exists('finfo')) $checks[] = 'The fileinfo extension is missing, so p
 if (!extension_loaded('gd')) $checks[] = 'The gd extension is missing. Uploads still work, but the server can\'t shrink or rotate photos the browser didn\'t.';
 if (!extension_loaded('openssl')) $checks[] = 'The openssl extension is missing, so encrypted SMTP connections will fail.';
 if (!cfg('base_url')) $checks[] = 'base_url isn\'t set in app/config.php. Set it before printing labels so QR codes use the right address.';
-if (!cfg('mail.from_email') && !cfg('mail.smtp_user')) $checks[] = 'Email isn\'t configured, so cooks won\'t receive their edit links.';
+if (!cfg('mail.from_email') && !cfg('mail.smtp_user')) $checks[] = 'Email isn\'t configured, so contributors won\'t receive their edit links.';
 ?>
 <?php if ($checks): ?>
   <div class="flash flash-warning">
@@ -20,7 +20,7 @@ if (!cfg('mail.from_email') && !cfg('mail.smtp_user')) $checks[] = 'Email isn\'t
 <?php if ($events): ?>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Event</th><th>Date</th><th>Dishes</th><th>Status</th></tr></thead>
+      <thead><tr><th>Event</th><th>Date</th><th>Contributions</th><th>Status</th></tr></thead>
       <tbody>
         <?php foreach ($events as $e): ?>
           <tr>

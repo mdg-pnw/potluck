@@ -1,6 +1,6 @@
 <section class="panel narrow">
   <h1>Welcome! Set an admin password</h1>
-  <p>This is the only account the app has. You'll use it to create events and edit or remove dishes.</p>
+  <p>This is the only account the app has. You'll use it to create events and edit or remove contributions.</p>
   <?php if ($error): ?><p class="error"><?= h($error) ?></p><?php endif ?>
   <form method="post" class="stack">
     <?= csrf_field() ?>

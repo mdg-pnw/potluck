@@ -120,7 +120,7 @@ button.link { background: none; color: var(--danger); padding: 0; font-weight: 4
 .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
 .contains { font-size: .85rem; color: var(--warn-ink); margin: 6px 0 0; }
 
-/* Dish page */
+/* Contribution page */
 .item .hero { width: 100%; max-height: 460px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 14px; }
 .item .label-img { max-width: 100%; max-height: 520px; border-radius: 8px; border: 1px solid var(--line); }
 .feedback { border-top: 1px solid var(--line); padding: 12px 0; }

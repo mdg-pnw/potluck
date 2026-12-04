@@ -2,8 +2,8 @@
 
 Potluck sends two kinds of plain-text email:
 
-- the cook's **private edit link** after they post a dish, and
-- a **feedback notification** to the cook when someone rates their dish (optional).
+- the contributor's **private edit link** after they post a contribution, and
+- a **feedback notification** to the contributor when someone rates their contribution (optional).
 
 Both go through SMTP using the bundled PHPMailer library.
 
@@ -39,17 +39,17 @@ If `from_email` is blank, the app uses `smtp_user` as the sender.
 ## 3. Send a test
 
 1. Create a test event and open any label URL, such as `/<event>/test1`.
-2. Post a dish using your own email address.
+2. Post a contribution using your own email address.
 3. Check your inbox and spam folder.
 
-If the email can't be sent, the app still saves the dish and shows the edit link on screen, so nobody gets locked out.
+If the email can't be sent, the app still saves the contribution and shows the edit link on screen, so nobody gets locked out.
 
 ## Troubleshooting
 
 Every attempt is logged to `data/logs/mail.log`:
 
 ```
-2026-12-03T15:52:50-08:00 sent to alex@example.com: Your dish at Practice Potluck
+2026-12-03T15:52:50-08:00 sent to alex@example.com: Your contribution to Practice Potluck
 2026-12-03T15:53:10-08:00 FAILED to sam@example.com: SMTP Error: Could not authenticate.
 ```
 
@@ -63,7 +63,7 @@ Every attempt is logged to `data/logs/mail.log`:
 
 ## Turn off feedback notifications
 
-Set `'notify_owner_on_feedback' => false`. Cooks can still read feedback any time through their edit link.
+Set `'notify_owner_on_feedback' => false`. Contributors can still read feedback any time through their edit link.
 
 ## Use PHP mail() instead of SMTP
 

@@ -10,7 +10,7 @@
 <div class="no-print labels-controls">
   <p><a href="<?= url('admin/event/' . $event['id']) ?>">← Back to event</a></p>
   <h1>QR labels for <?= h($event['name']) ?></h1>
-  <p>Print this page, cut the labels apart, and leave them by the food table. Guests scan one with their phone camera, put it next to their dish, and fill in the form. Reloading makes a new set of IDs.</p>
+  <p>Print this page, cut the labels apart, and leave them by the food table. Guests scan one with their phone camera, put it next to what they brought, and fill in the form. Reloading makes a new set of IDs.</p>
   <form method="get" class="inline-form">
     <label>How many <input type="number" name="count" value="<?= (int) $count ?>" min="1" max="120"></label>
     <button type="submit">New sheet</button>
@@ -40,7 +40,7 @@
     <div class="label">
       <div class="label-qr" data-qr="<?= h(abs_url("{$event['id']}/$id")) ?>" data-id="<?= h($id) ?>"></div>
       <div class="label-text">
-        <strong>Scan to add your dish</strong>
+        <strong>Scan to add your contribution</strong>
         <span><?= h($event['name']) ?></span>
         <code><?= h($id) ?></code>
       </div>

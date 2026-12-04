@@ -16,9 +16,9 @@ data/
 │               ├── item.json
 │               ├── feedback.json        (once someone leaves feedback)
 │               ├── feedback.json.lock   (lock file, safe to ignore)
-│               ├── primary.jpg          (dish photo; .png/.webp/.gif possible)
+│               ├── primary.jpg          (contribution photo; .png/.webp/.gif possible)
 │               └── label.jpg            (ingredients photo, optional)
-├── trash/                         Deleted events and dishes
+├── trash/                         Deleted events and contributions
 └── logs/
     └── mail.log                   Every email attempt
 ```
@@ -42,7 +42,7 @@ data/
 ```json
 {
     "name": "Winter Solstice Potluck",
-    "description": "Bring a dish to share.",
+    "description": "Bring something to share.",
     "date": "2026-12-21",
     "location": "Community Hall",
     "open": true,
@@ -59,7 +59,7 @@ data/
 | `description` | Optional. Up to 4000 characters, shown with line breaks. |
 | `date` | Optional. `YYYY-MM-DD` or empty. |
 | `location` | Optional. Up to 200 characters. |
-| `open` | `true` while new dishes are accepted. |
+| `open` | `true` while new contributions are accepted. |
 | `created`, `updated` | Unix timestamps. `updated` appears after the first edit. |
 
 ## `item.json`
@@ -94,9 +94,9 @@ data/
 | `description` | Optional. Up to 1000 characters. |
 | `contains` | Keys from the `allergens` config list. |
 | `suitable` | Keys from the `diets` config list. |
-| `photo` | File name of the dish photo in the same folder. |
+| `photo` | File name of the contribution photo in the same folder. |
 | `label_photo` | File name of the ingredients photo, or `null`. |
-| `edit_token` | 32 hex characters. Anyone holding it can edit the dish. |
+| `edit_token` | 32 hex characters. Anyone holding it can edit the contribution. |
 | `created`, `updated` | Unix timestamps. |
 
 ## `feedback.json`
@@ -119,10 +119,10 @@ An array, one entry per email address:
 | Field | Description |
 |---|---|
 | `id` | 8 random characters. |
-| `name` | Up to 80 characters. Shown to the cook and the admin. |
+| `name` | Up to 80 characters. Shown to the contributor and the admin. |
 | `email` | Shown to the admin only. Matched case-insensitively; a second submission from the same address replaces the first. |
 | `rating` | Integer, 1 to 5. Counted in the public average. |
-| `message` | Optional. Up to 2000 characters. Shown to the cook and the admin. |
+| `message` | Optional. Up to 2000 characters. Shown to the contributor and the admin. |
 | `created` | Unix timestamp of the latest submission. |
 
 ## Trash folder names

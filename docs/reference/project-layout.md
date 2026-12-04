@@ -15,14 +15,14 @@
 │   ├── Store.php              All file-system reads and writes, including image handling.
 │   ├── Mailer.php             Sends mail through PHPMailer.
 │   ├── handlers/
-│   │   ├── public.php         Event page, dish form, dish page, feedback, edit, media.
+│   │   ├── public.php         Event page, contribution form, contribution page, feedback, edit, media.
 │   │   └── admin.php          Setup, login, events, label sheets, moderation.
 │   └── views/                 PHP templates.
 │       ├── layout.php         Page shell: header, flash messages, scripts.
 │       ├── message.php        Simple title and message page (404s, notices).
 │       ├── event.php          Public event page.
-│       ├── item_view.php      Public dish page with the feedback form.
-│       ├── item_form.php      Dish create and edit form, plus feedback list on edit.
+│       ├── item_view.php      Public contribution page with the feedback form.
+│       ├── item_form.php      Contribution create and edit form, plus feedback list on edit.
 │       ├── admin_setup.php    First-run password form.
 │       ├── admin_login.php
 │       ├── admin_home.php     Event list and create form.
@@ -57,4 +57,4 @@ All of these are enhancements. The pages work without JavaScript, except that QR
 | Copy buttons next to read-only link fields | Flash messages, admin event page |
 | Confirmation prompts on forms with `data-confirm` | Delete buttons |
 | Allergen and diet filters | Event page |
-| Resizes chosen photos to `max_image_px` as JPEG, fixes rotation, shows a preview | Dish form |
+| Resizes chosen photos to `max_image_px` as JPEG, fixes rotation, shows a preview | Contribution form |
