@@ -24,7 +24,7 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 ## Quick start
 
 ```sh
-git clone https://github.com/<you>/potluck.git
+git clone https://github.com/mdg-pnw/potluck.git
 cd potluck
 cp app/config.sample.php app/config.php
 php -S localhost:8000 index.php
