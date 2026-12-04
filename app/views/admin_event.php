@@ -13,10 +13,11 @@ $publicUrl = abs_url($event['id']);
     <p><a href="<?= url($event['id']) ?>" target="_blank">Open the public page ↗</a></p>
 
     <h2>QR labels for dishes</h2>
-    <p class="small">Each label links to a fresh, unused dish page. Print a sheet, cut them apart, and leave them by the food table. Every sheet has new IDs, so print as many as you like.</p>
+    <p class="small">Each label links to a fresh, unused dish page. Print a sheet, cut them apart, and leave them by the food table. Every sheet has new IDs, so print as many as you like. If you'd rather use your own label software, download just the QR codes as images instead.</p>
     <form method="get" action="<?= url('admin/event/' . $event['id'] . '/labels') ?>" class="inline-form" target="_blank">
       <label>How many <input type="number" name="count" value="24" min="1" max="120"></label>
       <button type="submit">Make label sheet</button>
+      <button type="submit" name="download" value="1" class="secondary">Download QR codes (.zip)</button>
     </form>
   </div>
   <div class="qr-box" data-qr="<?= h($publicUrl) ?>" aria-label="QR code for the event link"></div>

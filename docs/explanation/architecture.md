@@ -37,6 +37,8 @@ The core workflow is "any unused URL becomes a dish". Pre-printed labels make th
 
 The QR codes are drawn in the browser by a small JavaScript library instead of on the server. That keeps the server free of image-generation dependencies, and the result is an SVG that prints sharply at any size.
 
+The "download QR codes" option follows the same rule. The browser draws each code to a PNG with a canvas (or writes an SVG), and about 60 lines of JavaScript package them into a .zip. The server only supplies the list of unused IDs, so it needs neither a PHP QR library nor the `zip` extension, which not every host enables. The zip uses no compression, since PNGs are already compressed.
+
 ## Why photos are resized in the browser
 
 Phone photos are commonly 3 to 10 MB. Uploading them over crowded event Wi-Fi is slow, and they often exceed PHP's default upload limit, which makes PHP silently drop the whole form. So before upload, the browser decodes the photo, applies its rotation, scales it to `max_image_px`, and re-encodes it as a JPEG. Typical results are 200 to 400 KB.

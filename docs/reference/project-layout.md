@@ -53,6 +53,7 @@ All of these are enhancements. The pages work without JavaScript, except that QR
 | Feature | Applies to |
 |---|---|
 | Draws QR codes into elements with `data-qr="<url>"` | Admin event page, label sheet |
+| Builds a .zip of the sheet's QR codes as PNG or SVG files plus `urls.csv`, using a small built-in ZIP writer | Label sheet |
 | Copy buttons next to read-only link fields | Flash messages, admin event page |
 | Confirmation prompts on forms with `data-confirm` | Delete buttons |
 | Allergen and diet filters | Event page |

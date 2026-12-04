@@ -7,7 +7,7 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 ## Features
 
 - **Events** with a name, description, date and location, each at its own unguessable URL.
-- **Printable QR label sheets.** Every label points to a fresh, unused dish page.
+- **Printable QR label sheets.** Every label points to a fresh, unused dish page. The codes can also be downloaded as a .zip of PNG or SVG images for your own label software.
 - **Dish pages** with a dish photo, an optional ingredients-label photo, an ingredients list, allergen and diet checkboxes, and who brought it.
 - **Allergen and diet filters** on the event page.
 - **Private edit links by email.** Cooks edit their listing and read feedback without an account.
@@ -26,7 +26,7 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 1. Copy the project into a folder your web server serves:
 
    ```sh
-   git clone https://github.com/mdg-pnw/potluck.git
+   git clone https://github.com/<you>/potluck.git
    ```
 
 2. Create your config and fill in `base_url` and the `mail` settings:

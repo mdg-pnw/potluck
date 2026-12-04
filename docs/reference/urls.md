@@ -27,7 +27,7 @@ All admin routes except setup and login need an admin session. All admin POSTs n
 | GET | `/admin/logout` | Ends the admin session. |
 | GET | `/admin/event/<event>` | Event admin page: links, label sheet form, dishes table, event details, delete. |
 | POST | `/admin/event/<event>` | Performs the action named in the `action` field (see below). |
-| GET | `/admin/event/<event>/labels?count=<n>` | Printable sheet of `n` QR labels (1 to 120, default 24), each with a new unused dish ID. |
+| GET | `/admin/event/<event>/labels?count=<n>` | Printable sheet of `n` QR labels (1 to 120, default 24), each with a new unused dish ID. Add `&download=1` to start a .zip download of the codes as PNG images as soon as the page loads. |
 
 ### Admin POST actions
 

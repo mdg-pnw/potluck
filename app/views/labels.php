@@ -16,12 +16,29 @@
     <button type="submit">New sheet</button>
     <button type="button" onclick="window.print()">Print</button>
   </form>
+
+  <h2>Download just the QR codes</h2>
+  <p class="small">Get the codes on this sheet as separate image files in a .zip, with no text, for use in your own label or sticker software. Each file is named after its label ID, and <code>urls.csv</code> lists every ID with the address it points to.</p>
+  <div class="inline-form" id="qr-download"
+       data-filename="<?= h(trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($event['name'])), '-') ?: 'potluck') ?>-qr-codes.zip"
+       data-autostart="<?= !empty($_GET['download']) ? '1' : '' ?>">
+    <label>Format
+      <select id="qr-format">
+        <option value="png-600" selected>PNG, 600 px</option>
+        <option value="png-300">PNG, 300 px</option>
+        <option value="png-1200">PNG, 1200 px</option>
+        <option value="svg">SVG (scales to any size)</option>
+      </select>
+    </label>
+    <button type="button" id="qr-download-btn">Download .zip</button>
+    <span class="small" id="qr-download-status" role="status"></span>
+  </div>
 </div>
 
 <div class="sheet">
   <?php foreach ($ids as $id): ?>
     <div class="label">
-      <div class="label-qr" data-qr="<?= h(abs_url("{$event['id']}/$id")) ?>"></div>
+      <div class="label-qr" data-qr="<?= h(abs_url("{$event['id']}/$id")) ?>" data-id="<?= h($id) ?>"></div>
       <div class="label-text">
         <strong>Scan to add your dish</strong>
         <span><?= h($event['name']) ?></span>

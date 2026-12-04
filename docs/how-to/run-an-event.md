@@ -22,6 +22,16 @@ On the event's admin page, copy the **Event link** and share it however you invi
 
 Every sheet gets new, unused IDs, so you can print extra sheets at any time.
 
+### Or use your own label software
+
+If you'd rather print on sticker sheets or design your own labels, download the QR codes as plain images instead:
+
+1. Under **QR labels for dishes**, choose how many you need and select **Download QR codes (.zip)**.
+2. A label sheet opens in a new tab and the download starts. The zip holds one image per code, named after its label ID, plus `urls.csv` listing every ID and the address it points to.
+3. To pick a different format, use **Download just the QR codes** on that page. The options are PNG at 300, 600 or 1200 pixels, or SVG, which scales to any size without blurring.
+
+Each image includes the white border that scanners need, and nothing else. If your labels carry no other text, consider printing the ID from `urls.csv` next to each code, so people can type it if their camera won't scan.
+
 > Check `base_url` in your config before printing. The QR codes contain full URLs, so labels printed with the wrong address won't work.
 
 ### Put up instructions
