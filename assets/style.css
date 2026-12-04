@@ -73,6 +73,16 @@ label.inline input { width: 18px; height: 18px; }
 .privacy { background: var(--ok-bg); color: var(--ok-ink); border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
 .error { color: var(--danger); font-weight: 600; margin: 0; font-size: .9rem; }
 .preview { max-width: 220px; max-height: 220px; border-radius: 8px; object-fit: cover; }
+.previews, .thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.previews:empty { display: none; }
+.previews img, .thumb-remove img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.thumb-remove { display: flex; flex-direction: column; gap: 4px; font-weight: 400; font-size: .85rem; }
+.thumb-remove span { display: flex; gap: 4px; align-items: center; }
+.multi-upload { display: flex; flex-direction: column; gap: 10px; }
+.upload-slot { display: flex; flex-direction: column; gap: 6px; }
+.upload-slot > .small { font-weight: 600; }
+.multi-upload-status:empty { display: none; }
+.multi-upload-status { margin: 0; color: var(--warn-ink); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 button, .button {
@@ -126,7 +136,8 @@ button.link { background: none; color: var(--danger); padding: 0; font-weight: 4
 
 /* Contribution page */
 .item .hero { width: 100%; max-height: 460px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 14px; }
-.item .label-img { max-width: 100%; max-height: 520px; border-radius: 8px; border: 1px solid var(--line); }
+.label-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.label-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
 .feedback { border-top: 1px solid var(--line); padding: 12px 0; }
 .feedback p { margin: 0 0 4px; }
 

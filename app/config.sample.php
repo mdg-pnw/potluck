@@ -27,6 +27,9 @@ return [
     'max_upload_mb' => 15,
     'max_image_px'  => 1600,
 
+    // How many ingredient-label photos one contribution can have.
+    'max_label_photos' => 6,
+
     // Checkbox lists on the contribution form. Keys are stored in the records,
     // labels are what people see. Add, remove or reword freely, but avoid
     // renaming keys after an event has started.

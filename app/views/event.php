@@ -28,7 +28,7 @@ $diets = (array) cfg('diets', []);
         <label class="chip"><input type="checkbox" data-filter="need" value="<?= h($k) ?>"> <?= h($label) ?></label>
       <?php endforeach ?>
     </div>
-    <p class="small">Allergen details come from each contributor. If you have a serious allergy, check the ingredients photo and ask the contributor.</p>
+    <p class="small">Allergen details come from each contributor. If you have a serious allergy, check the ingredient label photos and ask the contributor.</p>
   </details>
 
   <p class="count"><span id="shown-count"><?= count($items) ?></span> of <?= count($items) ?> contributions</p>
@@ -38,7 +38,7 @@ $diets = (array) cfg('diets', []);
          data-contains="<?= h(implode(' ', $it['contains'] ?? [])) ?>"
          data-suitable="<?= h(implode(' ', $it['suitable'] ?? [])) ?>">
         <div class="thumb">
-          <?php if ($src = media_url($it, 'primary')): ?>
+          <?php if ($src = photo_url($it)): ?>
             <img src="<?= h($src) ?>" alt="" loading="lazy">
           <?php endif ?>
         </div>

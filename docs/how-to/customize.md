@@ -69,6 +69,7 @@ Both are plain text. Keep the edit link (`edit_url($item, true)`) in both, becau
 In `app/config.php`:
 
 - `max_image_px` is the longest side a stored photo will have. Browsers resize to this before upload, and the server enforces it too when GD is installed.
+- `max_label_photos` is how many ingredient-label photos one contribution can have. Raising it means bigger form submissions, so check `post_max_size` too.
 - `max_upload_mb` is the largest file the server accepts. Your PHP `upload_max_filesize` must be at least this big.
 
 ## Change the label sheet layout

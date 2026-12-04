@@ -41,24 +41,40 @@ $checked = fn($list, $k) => in_array($k, (array) ($item[$list] ?? []), true) ? '
 
     <div class="field">
       <span>Photo of your contribution<?= $isEdit ? '' : ' (required)' ?></span>
-      <?php if ($isEdit && ($src = media_url($item, 'primary'))): ?>
+      <?php if ($isEdit && ($src = photo_url($item))): ?>
         <img class="preview" src="<?= h($src) ?>" alt="">
         <span class="small">Choose a new photo only if you want to replace this one.</span>
       <?php endif ?>
       <input type="file" name="photo" accept="image/*" data-resize <?= $isEdit ? '' : 'required' ?>>
-      <img class="preview" hidden alt="">
+      <div class="previews"></div>
       <?= $err('photo') ?>
     </div>
 
+    <?php
+    $maxLabels = (int) cfg('max_label_photos', 6);
+    $labels = $isEdit ? label_photos($item) : [];
+    ?>
     <div class="field">
-      <span>Photo of the ingredients label (optional)</span>
-      <span class="small">Store-bought? Snap the ingredients and allergen panel so people can check for themselves.</span>
-      <?php if ($isEdit && ($src = media_url($item, 'label'))): ?>
-        <img class="preview" src="<?= h($src) ?>" alt="">
-        <label class="inline"><input type="checkbox" name="remove_label" value="1"> Remove this photo</label>
+      <span>Photos of ingredient labels (optional, up to <?= $maxLabels ?>)</span>
+      <span class="small">Store-bought, or made with a few packaged ingredients? Snap the ingredients and allergen panel of each one so people can check for themselves.</span>
+      <?php if ($labels): ?>
+        <div class="thumbs">
+          <?php foreach ($labels as $file): ?>
+            <label class="thumb-remove">
+              <img src="<?= h(media_url($item, $file)) ?>" alt="">
+              <span><input type="checkbox" name="remove_labels[]" value="<?= h($file) ?>"> Remove</span>
+            </label>
+          <?php endforeach ?>
+        </div>
       <?php endif ?>
-      <input type="file" name="label_photo" accept="image/*" data-resize>
-      <img class="preview" hidden alt="">
+      <div class="multi-upload" data-max="<?= $maxLabels ?>" data-existing="<?= count($labels) ?>">
+        <div class="upload-slot">
+          <input type="file" name="label_photos[]" accept="image/*" multiple data-resize>
+          <div class="previews"></div>
+        </div>
+      </div>
+      <p class="small multi-upload-status" role="status"></p>
+      <?= $err('label_photos') ?>
     </div>
 
     <label class="field">Ingredients (optional)

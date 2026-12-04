@@ -34,7 +34,7 @@ $publicUrl = abs_url($event['id']);
         <tbody>
           <?php foreach ($items as $it): ?>
             <tr>
-              <td><?php if ($src = media_url($it, 'primary')): ?><img class="mini" src="<?= h($src) ?>" alt="" loading="lazy"><?php endif ?></td>
+              <td><?php if ($src = photo_url($it)): ?><img class="mini" src="<?= h($src) ?>" alt="" loading="lazy"><?php endif ?></td>
               <td><a href="<?= url("{$event['id']}/{$it['id']}") ?>"><?= h($it['name']) ?></a></td>
               <td><?= h($it['brought_by']) ?><br><span class="small"><?= h($it['email']) ?></span></td>
               <td><?= $it['rating']['count'] ? stars($it['rating']['avg']) . ' <span class="small">(' . $it['rating']['count'] . ')</span>' : '<span class="small">none</span>' ?>

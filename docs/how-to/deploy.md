@@ -122,7 +122,7 @@ upload_max_filesize = 16M
 post_max_size = 40M
 ```
 
-`post_max_size` must be larger than `upload_max_filesize`, because one form can carry two photos.
+`post_max_size` must be larger than `upload_max_filesize`, because one form can carry several photos: the main photo plus up to `max_label_photos` ingredient photos.
 
 ## 6. Use HTTPS
 

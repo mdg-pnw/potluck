@@ -64,15 +64,34 @@ function asset(string $file): string
     return url('assets/' . $file) . (is_file($p) ? '?v=' . filemtime($p) : '');
 }
 
-function media_url(array $item, string $which): ?string
+/** Stored ingredient-label photo file names, in display order. */
+function label_photos(array $item): array
 {
-    $file = $which === 'label' ? ($item['label_photo'] ?? null) : ($item['photo'] ?? null);
+    if (isset($item['label_photos'])) {
+        return array_values(array_filter((array) $item['label_photos']));
+    }
+    // Records saved before multiple label photos kept a single 'label_photo'.
+    return !empty($item['label_photo']) ? [$item['label_photo']] : [];
+}
+
+/** URL of the main photo, or null. */
+function photo_url(array $item): ?string
+{
+    return media_url($item, $item['photo'] ?? null);
+}
+
+/**
+ * URL for one of a contribution's stored photo files, e.g. 'primary.jpg' or
+ * 'label-k7m2qx.jpg'. The URL uses the name without its extension.
+ */
+function media_url(array $item, ?string $file): ?string
+{
     if (!$file) {
         return null;
     }
     $path = Store::itemDir($item['event'], $item['id']) . '/' . $file;
     $v = is_file($path) ? filemtime($path) : 0;
-    return url("{$item['event']}/{$item['id']}/media/$which?v=$v");
+    return url("{$item['event']}/{$item['id']}/media/" . pathinfo($file, PATHINFO_FILENAME) . "?v=$v");
 }
 
 function edit_url(array $item, bool $absolute = false): string
@@ -212,6 +231,33 @@ function post_keys(string $key, array $allowed): array
 {
     $sent = (array) ($_POST[$key] ?? []);
     return array_values(array_filter(array_keys($allowed), fn($k) => in_array($k, $sent, true)));
+}
+
+/**
+ * Uploaded files for one form field as a list of single-file arrays.
+ * Handles both name="x" and name="x[]" (several inputs or multiple="").
+ * Empty file inputs are left out.
+ */
+function uploaded_files(string $field): array
+{
+    $f = $_FILES[$field] ?? null;
+    if (!$f) {
+        return [];
+    }
+    if (!is_array($f['name'])) {
+        return $f['error'] === UPLOAD_ERR_NO_FILE ? [] : [$f];
+    }
+    $out = [];
+    foreach (array_keys($f['name']) as $k) {
+        if ($f['error'][$k] === UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        $out[] = [
+            'name' => $f['name'][$k], 'type' => $f['type'][$k], 'tmp_name' => $f['tmp_name'][$k],
+            'error' => $f['error'][$k], 'size' => $f['size'][$k],
+        ];
+    }
+    return $out;
 }
 
 /** True when PHP silently dropped a POST for exceeding post_max_size. */

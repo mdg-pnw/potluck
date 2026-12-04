@@ -249,6 +249,30 @@ final class Store
     }
 
     /**
+     * Save several ingredient-label photos as label-<random>.<ext>.
+     * All or nothing: if one file is rejected, the ones already saved in
+     * this call are deleted before the error is passed on.
+     */
+    public static function saveLabelPhotos(array $files, string $dir): array
+    {
+        $saved = [];
+        try {
+            foreach ($files as $file) {
+                do {
+                    $base = 'label-' . random_id(6);
+                } while (glob("$dir/$base.*"));
+                $saved[] = self::saveImage($file, $dir, $base);
+            }
+        } catch (RuntimeException $e) {
+            foreach ($saved as $name) {
+                @unlink("$dir/$name");
+            }
+            throw $e;
+        }
+        return $saved;
+    }
+
+    /**
      * Safety net for photos the browser didn't shrink: re-encode large or
      * rotated images as a JPEG no bigger than max_image_px. Returns false
      * (keep the original) when GD is missing or no change is needed.

@@ -11,7 +11,7 @@ declare(strict_types=1);
  *   /<event>                            public list of contributions
  *   /<event>/<item>                     new: contribution form / existing: contribution page + feedback form
  *   /<event>/<item>/edit?t=<token>      contributor's private edit page (admins need no token)
- *   /<event>/<item>/media/primary|label photo files
+ *   /<event>/<item>/media/<name>          photo files (primary, label-xxxxxx)
  */
 
 require APP_DIR . '/handlers/public.php';

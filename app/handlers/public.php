@@ -113,21 +113,27 @@ function handle_create(array $event, string $itemId): never
     }
 
     $dir = Store::itemDir($event['id'], $itemId);
+    [$labelFiles, $skipped] = limit_label_uploads(0);
     try {
         $photo = Store::saveImage($_FILES['photo'] ?? null, $dir, 'primary');
-        $label = Store::saveImage($_FILES['label_photo'] ?? null, $dir, 'label');
     } catch (RuntimeException $e) {
         rrmdir($dir); // release the label so they can retry
         $form(['photo' => $e->getMessage()]);
     }
+    try {
+        $labels = Store::saveLabelPhotos($labelFiles, $dir);
+    } catch (RuntimeException $e) {
+        rrmdir($dir);
+        $form(['label_photos' => $e->getMessage()]);
+    }
 
     $item = $data + [
-        'id'          => $itemId,
-        'event'       => $event['id'],
-        'photo'       => $photo,
-        'label_photo' => $label,
-        'edit_token'  => bin2hex(random_bytes(16)),
-        'created'     => time(),
+        'id'           => $itemId,
+        'event'        => $event['id'],
+        'photo'        => $photo,
+        'label_photos' => $labels,
+        'edit_token'   => bin2hex(random_bytes(16)),
+        'created'      => time(),
     ];
     Store::saveItem($item);
 
@@ -136,7 +142,28 @@ function handle_create(array $event, string $itemId): never
     } else {
         flash('warning', "Your contribution is posted, but we couldn't send the email. Bookmark this private link to edit your contribution and read feedback:", edit_url($item, true));
     }
+    skipped_labels_notice($skipped);
     redirect("{$event['id']}/$itemId");
+}
+
+/**
+ * The ingredient-label uploads in this request, cut to the configured limit.
+ * $alreadyKept is how many label photos the contribution keeps from before.
+ * Returns [files to save, how many were left out].
+ */
+function limit_label_uploads(int $alreadyKept): array
+{
+    $files = uploaded_files('label_photos');
+    $room = max(0, (int) cfg('max_label_photos', 6) - $alreadyKept);
+    return [array_slice($files, 0, $room), max(0, count($files) - $room)];
+}
+
+function skipped_labels_notice(int $skipped): void
+{
+    if ($skipped > 0) {
+        $max = (int) cfg('max_label_photos', 6);
+        flash('info', "Contributions can have up to $max ingredient photos, so $skipped " . ($skipped === 1 ? "photo wasn't" : "photos weren't") . ' added.');
+    }
 }
 
 function send_edit_link(array $event, array $item): bool
@@ -222,34 +249,55 @@ function item_edit(array $event, string $itemId, string $method): never
             $view($merged, $errors);
         }
         $dir = Store::itemDir($event['id'], $item['id']);
+
+        // Label photos: drop the ones ticked for removal, then add new ones
+        // into the room that frees up.
+        $current = label_photos($item);
+        $remove = array_values(array_intersect($current, (array) ($_POST['remove_labels'] ?? [])));
+        $keep = array_values(array_diff($current, $remove));
+        [$labelFiles, $skipped] = limit_label_uploads(count($keep));
+
+        // New label photos first: they're easy to roll back. Replacing the
+        // main photo overwrites the old file, so it goes last.
+        try {
+            $added = Store::saveLabelPhotos($labelFiles, $dir);
+        } catch (RuntimeException $e) {
+            $view($merged, ['label_photos' => $e->getMessage()]);
+        }
         try {
             if ($p = Store::saveImage($_FILES['photo'] ?? null, $dir, 'primary')) {
                 $merged['photo'] = $p;
             }
-            if ($l = Store::saveImage($_FILES['label_photo'] ?? null, $dir, 'label')) {
-                $merged['label_photo'] = $l;
-            } elseif (!empty($_POST['remove_label']) && $merged['label_photo']) {
-                @unlink("$dir/{$merged['label_photo']}");
-                $merged['label_photo'] = null;
-            }
         } catch (RuntimeException $e) {
+            foreach ($added as $name) {
+                @unlink("$dir/$name");
+            }
             $view($merged, ['photo' => $e->getMessage()]);
         }
+        foreach ($remove as $name) {
+            @unlink("$dir/" . basename($name));
+        }
+        $merged['label_photos'] = array_merge($keep, $added);
+        unset($merged['label_photo']); // older single-photo field
         Store::saveItem($merged);
         flash('success', 'Saved.');
+        skipped_labels_notice($skipped);
         redirect($back);
     }
     $view($item, []);
 }
 
-function item_media(array $event, string $itemId, string $which): never
+/** Serve a stored photo. $name is its file name without the extension. */
+function item_media(array $event, string $itemId, string $name): never
 {
     $item = Store::getItem($event['id'], $itemId) ?? not_found();
-    $file = match ($which) {
-        'primary' => $item['photo'] ?? null,
-        'label'   => $item['label_photo'] ?? null,
-        default   => null,
-    };
+    $file = null;
+    // Only files the record lists can be served, never arbitrary names.
+    foreach (array_merge([$item['photo'] ?? null], label_photos($item)) as $f) {
+        if ($f && pathinfo($f, PATHINFO_FILENAME) === $name) {
+            $file = $f;
+        }
+    }
     $path = $file ? Store::itemDir($event['id'], $itemId) . '/' . basename($file) : '';
     if (!$path || !is_file($path)) {
         not_found();

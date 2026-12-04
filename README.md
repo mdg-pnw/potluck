@@ -1,6 +1,6 @@
 # Potluck
 
-A small, self-hosted web app for potluck events. Guests scan a QR label at the food table, post their contribution with a photo, an ingredients label and allergen info, and everyone else can browse, filter by allergen or diet, and leave feedback for the contributor.
+A small, self-hosted web app for potluck events. Guests scan a QR label at the food table, post their contribution with a photo, pictures of the ingredient labels and allergen info, and everyone else can browse, filter by allergen or diet, and leave feedback for the contributor.
 
 It's plain PHP with flat-file storage. There is no database, no Composer, no Node and no build step. You put the folder on a PHP web server and it runs.
 
@@ -8,7 +8,7 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 
 - **Events** with a name, description, date and location, each at its own unguessable URL.
 - **Printable QR label sheets.** Every label points to a fresh, unused contribution page. The codes can also be downloaded as a .zip of PNG or SVG images for your own label software.
-- **Contribution pages** with a photo, an optional ingredients-label photo, an ingredients list, allergen and diet checkboxes, and who brought it.
+- **Contribution pages** with a photo, up to six ingredient-label photos (handy when something combines several packaged ingredients), an ingredients list, allergen and diet checkboxes, and who brought it.
 - **Allergen and diet filters** on the event page.
 - **Private edit links by email.** Contributors edit their listing and read feedback without an account.
 - **Feedback** with a 1 to 5 star rating and a message. Ratings are public as an average, messages go privately to the contributor.
@@ -26,7 +26,7 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 1. Copy the project into a folder your web server serves:
 
    ```sh
-   git clone https://github.com/<you>/potluck.git
+   git clone https://github.com/mdg-pnw/potluck.git
    ```
 
 2. Create your config and fill in `base_url` and the `mail` settings:

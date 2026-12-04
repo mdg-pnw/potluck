@@ -59,28 +59,107 @@
      Phone photos are often 4-10 MB. Resizing here keeps uploads fast on venue
      Wi-Fi and under PHP's upload limits, and bakes in the photo's rotation.
      If anything fails, the original file is uploaded and the server copes. */
-  document.querySelectorAll('input[type=file][data-resize]').forEach(function (input) {
+  var busy = 0; // photos still being prepared, across all inputs on the page
+
+  function setBusy(form, delta) {
+    var submit = form.querySelector('button[type=submit]');
+    if (!submit) return;
+    if (!submit.dataset.label) submit.dataset.label = submit.textContent;
+    busy += delta;
+    submit.disabled = busy > 0;
+    submit.textContent = busy > 0 ? 'Preparing photos…' : submit.dataset.label;
+  }
+
+  function wireResize(input) {
     var form = input.form;
     var maxPx = parseInt(form.getAttribute('data-max-px'), 10) || 1600;
-    var preview = input.nextElementSibling && input.nextElementSibling.classList.contains('preview') ? input.nextElementSibling : null;
-    var submit = form.querySelector('button[type=submit]');
+    var previews = input.nextElementSibling && input.nextElementSibling.classList.contains('previews') ? input.nextElementSibling : null;
 
     input.addEventListener('change', function () {
-      var file = input.files && input.files[0];
-      if (!file) { if (preview) preview.hidden = true; return; }
-      submit.disabled = true;
-      var label = submit.textContent;
-      submit.textContent = 'Preparing photo…';
-      shrink(file, maxPx).then(function (small) {
-        if (small !== file && window.DataTransfer) {
-          try { var dt = new DataTransfer(); dt.items.add(small); input.files = dt.files; } catch (e) { /* keep original */ }
+      var files = Array.prototype.slice.call(input.files || []);
+      if (previews) previews.innerHTML = '';
+      if (!files.length) { input.dispatchEvent(new CustomEvent('photos-ready')); return; }
+      setBusy(form, 1);
+      Promise.all(files.map(function (f) { return shrink(f, maxPx); })).then(function (smalls) {
+        var changed = smalls.some(function (f, i) { return f !== files[i]; });
+        if (changed && window.DataTransfer) {
+          try {
+            var dt = new DataTransfer();
+            smalls.forEach(function (f) { dt.items.add(f); });
+            input.files = dt.files;
+          } catch (e) { /* keep originals */ }
         }
-        if (preview) { preview.src = URL.createObjectURL(input.files[0]); preview.hidden = false; }
+        if (previews) {
+          Array.prototype.forEach.call(input.files, function (f) {
+            var img = document.createElement('img');
+            img.src = URL.createObjectURL(f);
+            img.alt = '';
+            previews.appendChild(img);
+          });
+        }
       }).finally(function () {
-        submit.disabled = false;
-        submit.textContent = label;
+        setBusy(form, -1);
+        input.dispatchEvent(new CustomEvent('photos-ready'));
       });
     });
+  }
+
+  document.querySelectorAll('input[type=file][data-resize]').forEach(wireResize);
+
+  /* ---- Several ingredient photos ----
+     A phone camera takes one picture per tap, and picking a file again would
+     replace the first. So once a picture is chosen, add another empty picker
+     below it, until the limit is reached. Each picker also accepts several
+     files at once from the photo library. */
+  document.querySelectorAll('.multi-upload').forEach(function (box) {
+    var max = parseInt(box.getAttribute('data-max'), 10) || 6;
+    var status = box.parentElement.querySelector('.multi-upload-status');
+    var form = box.closest('form');
+
+    var kept = function () {
+      var existing = parseInt(box.getAttribute('data-existing'), 10) || 0;
+      var removing = form.querySelectorAll('input[name="remove_labels[]"]:checked').length;
+      return existing - removing;
+    };
+    var chosen = function () {
+      return Array.prototype.reduce.call(box.querySelectorAll('input[type=file]'), function (n, i) { return n + i.files.length; }, 0);
+    };
+
+    var update = function () {
+      var room = max - kept();
+      var n = chosen();
+      var slots = box.querySelectorAll('.upload-slot');
+      var last = slots[slots.length - 1].querySelector('input');
+
+      // Drop extra empty pickers (e.g. after a selection was cleared).
+      Array.prototype.forEach.call(slots, function (slot) {
+        var inp = slot.querySelector('input');
+        if (inp !== last && !inp.files.length) slot.remove();
+      });
+
+      if (last.files.length && n < room) {
+        var slot = document.createElement('div');
+        slot.className = 'upload-slot';
+        slot.innerHTML = '<span class="small">Add another photo:</span>' +
+          '<input type="file" name="label_photos[]" accept="image/*" multiple data-resize><div class="previews"></div>';
+        box.appendChild(slot);
+        var inp = slot.querySelector('input');
+        wireResize(inp);
+        inp.addEventListener('photos-ready', update);
+      }
+
+      if (n > room) {
+        status.textContent = 'You can have ' + max + ' ingredient photos in total, so only the first ' + Math.max(room, 0) + ' of these will be added.';
+      } else if (room <= 0) {
+        status.textContent = "That's the limit of " + max + ' ingredient photos. Remove one to add another.';
+      } else {
+        status.textContent = '';
+      }
+    };
+
+    box.querySelectorAll('input[type=file]').forEach(function (inp) { inp.addEventListener('photos-ready', update); });
+    form.querySelectorAll('input[name="remove_labels[]"]').forEach(function (c) { c.addEventListener('change', update); });
+    update();
   });
 
   /* ---- Label sheet: download the QR codes alone as a .zip ----

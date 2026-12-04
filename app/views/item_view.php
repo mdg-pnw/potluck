@@ -6,7 +6,7 @@ $err = fn($k) => isset($errors[$k]) ? '<p class="error">' . h($errors[$k]) . '</
 <p class="back"><a href="<?= url($event['id']) ?>">← All contributions</a></p>
 
 <article class="panel item">
-  <?php if ($src = media_url($item, 'primary')): ?>
+  <?php if ($src = photo_url($item)): ?>
     <a href="<?= h($src) ?>"><img class="hero" src="<?= h($src) ?>" alt="Photo of <?= h($item['name']) ?>"></a>
   <?php endif ?>
   <h1><?= h($item['name']) ?></h1>
@@ -35,9 +35,14 @@ $err = fn($k) => isset($errors[$k]) ? '<p class="error">' . h($errors[$k]) . '</
     <h2>Ingredients</h2>
     <p><?= nl2br(h($item['ingredients'])) ?></p>
   <?php endif ?>
-  <?php if ($label = media_url($item, 'label')): ?>
-    <h2>Ingredients label</h2>
-    <a href="<?= h($label) ?>"><img class="label-img" src="<?= h($label) ?>" alt="Ingredients label for <?= h($item['name']) ?>" loading="lazy"></a>
+  <?php if ($labels = label_photos($item)): ?>
+    <h2>Ingredient label<?= count($labels) > 1 ? 's' : '' ?></h2>
+    <div class="label-grid">
+      <?php foreach ($labels as $n => $file): $src = media_url($item, $file); ?>
+        <a href="<?= h($src) ?>"><img src="<?= h($src) ?>" alt="Ingredients label <?= $n + 1 ?> for <?= h($item['name']) ?>" loading="lazy"></a>
+      <?php endforeach ?>
+    </div>
+    <p class="small">Tap a photo to see it full size.</p>
   <?php endif ?>
 
   <?php if (is_admin()): ?>

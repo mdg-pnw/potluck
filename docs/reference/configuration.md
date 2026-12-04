@@ -13,6 +13,7 @@ Settings live in `app/config.php`, a PHP file that returns an array. Copy `app/c
 | `timezone` | string | `'America/Los_Angeles'` | Any [PHP timezone](https://www.php.net/manual/en/timezones.php). Affects displayed times and log timestamps. |
 | `max_upload_mb` | int | `15` | Largest accepted photo file, in megabytes. PHP's `upload_max_filesize` also applies. |
 | `max_image_px` | int | `1600` | Longest side of a stored photo. The browser resizes to this before upload, and the server re-encodes anything larger when GD is available. |
+| `max_label_photos` | int | `6` | Most ingredient-label photos one contribution can have. Extra photos in a submission are left out with a notice. |
 | `allergens` | array | 9 major US allergens | `key => label` list for the "This contribution contains" checkboxes and the "Hide contributions that contain" filter. |
 | `diets` | array | Vegetarian, Vegan, Gluten-free, Halal, Kosher | `key => label` list for the "This contribution is" checkboxes and the "Only show" filter. |
 | `mail` | array | see below | Email settings. |

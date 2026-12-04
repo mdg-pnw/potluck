@@ -57,4 +57,5 @@ All of these are enhancements. The pages work without JavaScript, except that QR
 | Copy buttons next to read-only link fields | Flash messages, admin event page |
 | Confirmation prompts on forms with `data-confirm` | Delete buttons |
 | Allergen and diet filters | Event page |
-| Resizes chosen photos to `max_image_px` as JPEG, fixes rotation, shows a preview | Contribution form |
+| Resizes chosen photos to `max_image_px` as JPEG, fixes rotation, shows previews | Contribution form |
+| Adds another photo picker after each ingredient photo is chosen, up to `max_label_photos`, and warns when over the limit | Contribution form |

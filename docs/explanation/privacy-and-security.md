@@ -53,6 +53,6 @@ These are acceptable for a potluck, but you should know about them:
 - **No login lockout.** The one-second delay slows guessing but doesn't stop it. Use a long password.
 - **No rate limiting.** A determined person could post many contributions on made-up label URLs or flood feedback. The admin can clean up, and closing the event stops new contributions.
 - **Edit links don't expire.** Anyone with an old link can edit that contribution for as long as the event exists.
-- **Allergen information is self-reported.** The app shows what contributors tick, nothing more. Pages say so, and encourage people with serious allergies to check the label photo and ask the contributor.
+- **Allergen information is self-reported.** The app shows what contributors tick, nothing more. Pages say so, and encourage people with serious allergies to check the label photos and ask the contributor.
 
 If you need stronger guarantees, such as real per-guest accounts, audit trails or guarded personal data, this app isn't the right foundation.

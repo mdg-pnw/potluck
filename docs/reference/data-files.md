@@ -17,7 +17,7 @@ data/
 │               ├── feedback.json        (once someone leaves feedback)
 │               ├── feedback.json.lock   (lock file, safe to ignore)
 │               ├── primary.jpg          (contribution photo; .png/.webp/.gif possible)
-│               └── label.jpg            (ingredients photo, optional)
+│               └── label-<random>.jpg   (ingredient-label photos, 0 or more)
 ├── trash/                         Deleted events and contributions
 └── logs/
     └── mail.log                   Every email attempt
@@ -76,7 +76,7 @@ data/
     "id": "k7m2qx",
     "event": "qndfb838pugb",
     "photo": "primary.jpg",
-    "label_photo": null,
+    "label_photos": ["label-x8yak2.jpg", "label-4keycm.jpg"],
     "edit_token": "144bd694d4adfceec2a902c5b94675fc",
     "created": 1796341970,
     "updated": 1796341970
@@ -95,9 +95,11 @@ data/
 | `contains` | Keys from the `allergens` config list. |
 | `suitable` | Keys from the `diets` config list. |
 | `photo` | File name of the contribution photo in the same folder. |
-| `label_photo` | File name of the ingredients photo, or `null`. |
+| `label_photos` | File names of the ingredient-label photos in the same folder, in display order. Up to `max_label_photos`. |
 | `edit_token` | 32 hex characters. Anyone holding it can edit the contribution. |
 | `created`, `updated` | Unix timestamps. |
+
+Records saved by earlier versions have a single `label_photo` field (a file name or `null`) instead of `label_photos`, with the file stored as `label.jpg`. They're read as a one-photo list, and converted the next time the contribution is edited.
 
 ## `feedback.json`
 
