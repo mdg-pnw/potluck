@@ -26,7 +26,7 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 1. Copy the project into a folder your web server serves:
 
    ```sh
-   git clone https://github.com/<you>/potluck.git
+   git clone https://github.com/mdg-pnw/potluck.git
    ```
 
 2. Create your config and fill in `base_url` and the `mail` settings:
