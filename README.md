@@ -2,7 +2,7 @@
 
 A small, self-hosted web app for potluck events. Guests scan a QR label at the food table, post their dish with a photo, an ingredients label and allergen info, and everyone else can browse, filter by allergen or diet, and leave feedback for the cook.
 
-It's plain PHP with flat-file storage. There is no database, no Composer, no Node and no build step. You upload the folder and it runs.
+It's plain PHP with flat-file storage. There is no database, no Composer, no Node and no build step. You put the folder on a PHP web server and it runs.
 
 ## Features
 
@@ -21,16 +21,24 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 - Apache with `mod_rewrite`, or nginx with PHP-FPM.
 - An SMTP mailbox for sending edit links (optional but strongly recommended).
 
-## Quick start
+## Installation
 
-```sh
-git clone https://github.com/mdg-pnw/potluck.git
-cd potluck
-cp app/config.sample.php app/config.php
-php -S localhost:8000 index.php
-```
+1. Copy the project into a folder your web server serves:
 
-Open http://localhost:8000/admin, set a password, and create an event. The [first-event tutorial](docs/tutorials/first-event.md) walks through the whole flow.
+   ```sh
+   git clone https://github.com/<you>/potluck.git
+   ```
+
+2. Create your config and fill in `base_url` and the `mail` settings:
+
+   ```sh
+   cp app/config.sample.php app/config.php
+   ```
+
+3. Make sure PHP can write to the project folder (it creates `data/`).
+4. Visit `https://your-site/admin` straight away and set the admin password. The first person to open that page chooses it.
+
+The [deployment guide](docs/how-to/deploy.md) covers Apache, nginx, subfolders, upload limits and HTTPS in detail. Once it's running, the [practice-event tutorial](docs/tutorials/first-event.md) walks you through the whole flow with a computer and a phone.
 
 ## Documentation
 
@@ -38,7 +46,7 @@ The docs follow the [Diátaxis](https://diataxis.fr/) framework. Start with whic
 
 | | |
 |---|---|
-| **[Tutorial](docs/tutorials/first-event.md)**<br>Learn by running an event end to end on your own machine. | **[How-to guides](docs/how-to/)**<br>Deploy, configure email, run a live event, customize, back up. |
+| **[Tutorial](docs/tutorials/first-event.md)**<br>Run a practice event on your server, from creating it to reading feedback. | **[How-to guides](docs/how-to/)**<br>Deploy, configure email, run a live event, customize, back up. |
 | **[Reference](docs/reference/)**<br>Configuration keys, URLs, data files and project layout. | **[Explanation](docs/explanation/)**<br>Why it uses flat files, how it stays consistent, and its privacy and security model. |
 
 See [docs/README.md](docs/README.md) for the full list.

@@ -41,7 +41,7 @@
 
 ## Request flow
 
-1. Apache (`.htaccess`), nginx (`try_files`) or PHP's built-in server sends the request to `index.php`, unless it's a real file under `assets/`.
+1. Apache (`.htaccess`) or nginx (`try_files`) sends the request to `index.php`, unless it's a real file under `assets/`.
 2. `index.php` loads `app/bootstrap.php`, then `app/routes.php`.
 3. `routes.php` strips the base path, splits the URL into segments, and calls a handler.
 4. The handler reads or writes through `Store`, then calls `render()` or `redirect()`. Both end the request.

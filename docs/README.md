@@ -4,7 +4,7 @@ These docs are organized with the [Diátaxis](https://diataxis.fr/) framework, w
 
 ## Tutorials: learning
 
-- [Run your first event locally](tutorials/first-event.md)
+- [Run a practice event](tutorials/first-event.md)
 
 ## How-to guides: getting a task done
 

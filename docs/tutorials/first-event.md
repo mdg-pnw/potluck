@@ -1,31 +1,27 @@
-# Tutorial: run your first event locally
+# Tutorial: run a practice event
 
-In this tutorial you'll run Potluck on your own computer and go through a whole event: you'll create it as the admin, print labels, post a dish as a guest, leave feedback, and read that feedback as the cook.
+In this tutorial you'll walk through a whole event on your own server, playing every role yourself: you'll create the event as the admin, scan a label and post a dish as a guest, leave feedback, and read that feedback as the cook. At the end you'll delete the practice event so nothing is left behind.
 
-It takes about 15 minutes. You only need PHP 8.1 or newer. You don't need a web server or an email account.
+It takes about 15 minutes.
 
-## 1. Start the app
+## Before you start
 
-From the project folder:
+You need:
 
-```sh
-cp app/config.sample.php app/config.php
-php -S localhost:8000 index.php
-```
+- Potluck installed on your web server, with `base_url` and email configured. If you haven't done that yet, follow [Deploy to a web server](../how-to/deploy.md) and [Set up email](../how-to/configure-email.md) first.
+- A computer, which you'll use as the **admin**.
+- A phone with a camera, which you'll use as a **guest**. Because the phone isn't logged in as admin, it sees exactly what your guests will see.
+- Any photo on your phone to use as a dish picture.
 
-Leave that terminal running. The `index.php` at the end tells PHP's built-in server to send every request through the app, the same way `.htaccess` does on Apache.
+In the steps below, `https://potluck.example.com` stands for your own site's address.
 
-## 2. Set the admin password
+## 1. Log in as the admin
 
-Open http://localhost:8000/admin.
+On your computer, open `https://potluck.example.com/admin` and log in with the password you chose when you deployed.
 
-Because this is the first visit, the app asks you to choose a password. Pick one with at least eight characters and save it.
+You'll see the **Events** page, with a **Create an event** form below the list.
 
-You're now logged in, and you'll see an empty **Events** list with a **Create an event** form below it.
-
-> Look in the project folder: a `data/` folder has appeared. Everything the app stores lives there.
-
-## 3. Create an event
+## 2. Create an event
 
 Fill in the form:
 
@@ -36,70 +32,84 @@ Fill in the form:
 Select **Create event**. You land on the event's admin page, which shows:
 
 - the public **event link** and a QR code for it,
-- a **QR labels** section,
+- a **QR labels for dishes** section,
 - an empty **Dishes** table,
 - the event details form.
 
-## 4. Make a label sheet
+## 3. Make a label sheet
 
 Under **QR labels for dishes**, set **How many** to `6` and select **Make label sheet**.
 
-A new tab opens with six labels. Each one has a different short ID, like `k7m2qx`, and a QR code that points to `http://localhost:8000/<event>/<label-id>`. At a real event you'd print and cut these. For now, you'll use one directly.
+A new tab opens with six labels. Each has a QR code and a short ID, like `k7m2qx`. At a real event you'd print these and cut them apart. For the practice run, you can leave them on the screen and scan them from there.
 
-Copy the URL from one label. An easy way is to take the event link and add one of the IDs printed under the QR codes.
+## 4. Post a dish as a guest
 
-## 5. Post a dish as a guest
+Point your phone's camera at one of the labels on your screen and open the link it finds.
 
-Guests don't log in, so open a **private or incognito window** to act as one. Paste the label URL into it.
-
-Because no dish exists at that URL yet, you get the **Tell us about your dish** form. Fill it in:
+Because nobody has used that label yet, the phone shows the **Tell us about your dish** form. Fill it in:
 
 - **What did you bring?:** `Lemon bars`
-- **Your name:** `Alex`
-- **Photo of your dish:** any image on your computer
+- **Your name:** your name
+- **Photo of your dish:** pick or take any photo
 - **This dish contains:** tick **Eggs**, **Milk / dairy** and **Wheat**
 - **This dish is:** tick **Vegetarian**
-- **Your email:** `alex@example.com`
+- **Your email:** your own email address
 
 Select **Post my dish**.
 
-The page now shows the dish. Above it is a yellow notice saying the email couldn't be sent, along with a private link. That's expected, because you haven't set up email. **Copy that link**, because it's the cook's edit link. You'll use it in step 8.
+The phone now shows the finished dish page, with a green message saying your edit link has been emailed.
 
-## 6. See it on the event page
+> If you see a yellow message with a link instead, the email couldn't be sent. The dish is still saved, so you can carry on using that link for step 7. Afterward, see the troubleshooting section of [Set up email](../how-to/configure-email.md).
 
-Select **All dishes** at the top. Your lemon bars appear as a card.
+## 5. Browse the event page
+
+On the phone, select **All dishes** at the top. Your lemon bars appear as a card.
 
 Open **Filter by allergens and diet** and tick **Eggs** under "Hide dishes that contain". The card disappears, and the counter shows 0 of 1 dishes. Untick it again.
 
-## 7. Leave feedback
+## 6. Leave feedback
 
-Open the lemon bars page. Under **Leave feedback**, pick 4 stars, enter a name and an email, write `Perfectly tart!`, and send it.
+Still on the phone, open the lemon bars and scroll to **Leave feedback**. Pick 4 stars, enter a name and email, write `Perfectly tart!`, and select **Send feedback**.
 
-The dish now shows `4.0 from 1 rating`. Your message doesn't appear on the public page, because messages go only to the cook.
+The dish now shows `4.0 from 1 rating`. Your message doesn't appear on the page, because messages go only to the cook.
 
-## 8. Read feedback as the cook
+## 7. Read feedback as the cook
 
-Paste the edit link you copied in step 5 into the private window.
+Check your email. You should have two messages:
 
-This is the cook's private page. They can change any details or photos, and the **Feedback** section at the bottom shows your 4-star rating with the message `Perfectly tart!`.
+- **Your dish at Practice Potluck**, with the private edit link.
+- **New feedback on your Lemon bars**, with the rating and message.
 
-Try changing the dish name to `Lemon bars (gluten-free crust)`, untick **Wheat**, and select **Save changes**.
+Open the edit link from either email. This is the cook's private page. The **Feedback** section at the bottom shows the 4-star rating and `Perfectly tart!`.
 
-## 9. Moderate as the admin
+Try an edit: change the name to `Lemon bars (gluten-free crust)`, untick **Wheat**, and select **Save changes**. Then select **View public page** to see the change.
 
-Switch back to your normal window, where you're logged in, and open the event's admin page from **All events**. The **Dishes** table lists the lemon bars with the cook's email, the rating, and **Edit**, **Resend link** and **Remove** buttons.
+## 8. Moderate as the admin
 
-Select **Remove**, then confirm. The dish disappears from the event. Look in `data/trash/`: the dish's folder was moved there rather than deleted.
+Back on your computer, open the event's admin page (**All events**, then **Practice Potluck**). The **Dishes** table now lists the lemon bars, with the cook's email, the rating, and three buttons:
+
+- **Edit** opens the same edit page the cook sees, without needing their link.
+- **Resend link** emails the cook their edit link again.
+- **Remove** takes the dish off the event.
+
+Select **Edit** and scroll to the feedback. As the admin you can also see the reviewer's email, and each entry has a **Delete feedback** link.
+
+## 9. Clean up
+
+At the bottom of the event's admin page, select **Delete event** and confirm. The event and its dish disappear from the site.
+
+Nothing is destroyed: the event's folder was moved to `data/trash/` on the server, where you could restore it if you needed to.
 
 ## What you learned
 
 - The admin creates events and prints labels. Guests never need an account.
-- A label URL becomes a dish the first time someone fills in its form.
-- Ratings are public, while messages and emails stay private.
-- Everything is stored as plain files under `data/`.
+- A label becomes a dish the first time someone fills in its form.
+- Cooks manage their dish through a private link sent by email.
+- Ratings are public, while messages and email addresses stay private.
+- Deleting moves things to the trash instead of destroying them.
 
 ## Next steps
 
-- [Deploy to a web server](../how-to/deploy.md)
-- [Set up email](../how-to/configure-email.md) so cooks actually receive their edit links
 - [Run a live event](../how-to/run-an-event.md)
+- [Customize the app](../how-to/customize.md), for example the allergen list or colors
+- [Back up, restore and recover](../how-to/backup-and-restore.md)

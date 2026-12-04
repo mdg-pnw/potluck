@@ -122,10 +122,7 @@ Visit `/admin` as soon as the site is reachable. **The first person to open it c
 
 ## 8. Check it works
 
-1. Create a test event and open its public link.
-2. Make a label sheet and scan one label with your phone.
-3. Post a dish and confirm the email arrives.
-4. Delete the test event (it goes to `data/trash/`).
+Run through the [practice-event tutorial](../tutorials/first-event.md). It exercises everything that depends on your server: URL rewriting, photo uploads, QR codes pointing at the right address, and email. It ends by deleting the practice event.
 
 If anything fails, check `data/logs/mail.log` and your web server's error log.
 
