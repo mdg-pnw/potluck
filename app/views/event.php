@@ -9,9 +9,6 @@ $diets = (array) cfg('diets', []);
   <?php if (!empty($event['description'])): ?>
     <div class="desc"><?= nl2br(h($event['description'])) ?></div>
   <?php endif ?>
-  <?php if (!empty($event['open'])): ?>
-    <p class="hint">Brought something to share? Take a QR label from the food table, put it next to what you brought, and scan it with your phone camera to add it here.</p>
-  <?php endif ?>
 </section>
 
 <?php if (!$items): ?>

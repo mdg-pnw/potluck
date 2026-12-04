@@ -7,7 +7,7 @@ function home_page(): never
         redirect('admin');
     }
     message_page((string) cfg('site_title', 'Potluck'),
-        'Use the event link from your organizer, or scan a QR label at the food table.');
+        'Use the event link from your organizer to see what everyone is bringing.');
 }
 
 function event_page(array $event): never

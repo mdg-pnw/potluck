@@ -34,9 +34,15 @@ Each image includes the white border that scanners need, and nothing else. If yo
 
 > Check `base_url` in your config before printing. The QR codes contain full URLs, so labels printed with the wrong address won't work.
 
-### Put up instructions
+### Tell guests how to add their contribution
 
-A small sign helps: "Brought something to share? Take a label, put it next to what you brought, and scan it with your phone camera."
+The event page shows only what you write in the event's description, so put any instructions for guests there. That way each event can explain its own setup. For example:
+
+```
+When you arrive, grab a QR label from the table, set it next to what you brought, and scan it with your phone to tell everyone what it is.
+```
+
+A small sign at the table with the same wording helps too.
 
 ## During the event
 
