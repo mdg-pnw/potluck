@@ -282,13 +282,11 @@ final class Store
         $out = imagecreatetruecolor($nw, $nh);
         imagefill($out, 0, 0, imagecolorallocate($out, 255, 255, 255)); // flatten transparency onto white
         imagecopyresampled($out, $img, 0, 0, 0, 0, $nw, $nh, $w, $h);
-        imagedestroy($img);
         $angle = [3 => 180, 6 => -90, 8 => 90][$orientation] ?? 0;
         if ($angle) {
             $out = imagerotate($out, $angle, 0);
         }
         $ok = imagejpeg($out, $dest, 85);
-        imagedestroy($out);
         return $ok;
     }
 }

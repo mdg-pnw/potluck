@@ -203,7 +203,8 @@ function valid_id(string $s): bool
 function post_str(string $key, int $max = 500): string
 {
     $v = trim((string) ($_POST[$key] ?? ''));
-    return mb_substr($v, 0, $max);
+    // mbstring keeps multi-byte characters (accents, emoji) intact when trimming.
+    return function_exists('mb_substr') ? mb_substr($v, 0, $max) : substr($v, 0, $max);
 }
 
 /** Only keep checkbox values that exist in the config list. */

@@ -6,16 +6,28 @@ This guide covers putting Potluck on a server that runs Apache or nginx with PHP
 
 You need:
 
-- PHP 8.1+ with `fileinfo`. Install `gd` (and ideally `exif`) too, so the server can shrink and rotate photos the browser didn't.
+- **PHP 8.1 or newer.** Use the newest version your host offers; 8.1 is already end-of-life.
+- These PHP extensions. Most hosts enable all of them by default.
+
+  | Extension | Needed for | If it's missing |
+  |---|---|---|
+  | `fileinfo` | Checking that uploads really are images | **Required.** Photo uploads fail. |
+  | `openssl` | Encrypted SMTP connections | **Required for email** over SSL or TLS. |
+  | `gd` | Shrinking and rotating photos the browser didn't | Uploads still work, but some photos may be large or sideways. |
+  | `mbstring` | Trimming long text without breaking accented letters or emoji | Text is trimmed byte by byte instead. |
+  | `exif` | Reading a photo's rotation on the server | The server can't fix rotation. Modern browsers usually already have. |
+
 - A way to copy files to the server: `git`, SFTP or `rsync`.
 - An SMTP mailbox for edit-link emails. See [Set up email](configure-email.md).
 
-Check your PHP version and extensions on the server with:
+If you have shell access, check the PHP version and extensions your site will use. Make sure you check the same PHP version the website runs, since a host's command-line `php` can be a different version:
 
 ```sh
 php -v
-php -m | grep -Ei 'fileinfo|gd|exif'
+php -m | grep -Ei 'fileinfo|openssl|gd|mbstring|exif'
 ```
+
+You don't need shell access to check, though. Once the app is running, the admin page shows a **Server check** box listing anything that's missing or not configured.
 
 ## 1. Copy the files
 

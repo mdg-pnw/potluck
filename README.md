@@ -17,7 +17,7 @@ It's plain PHP with flat-file storage. There is no database, no Composer, no Nod
 
 ## Requirements
 
-- PHP 8.1 or newer with the `fileinfo` extension. `gd` and `exif` are optional but recommended.
+- PHP 8.1 or newer with the `fileinfo` and `openssl` extensions. `gd`, `mbstring` and `exif` are recommended.
 - Apache with `mod_rewrite`, or nginx with PHP-FPM.
 - An SMTP mailbox for sending edit links (optional but strongly recommended).
 

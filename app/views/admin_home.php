@@ -1,4 +1,20 @@
 <?php $err = fn($k) => isset($errors[$k]) ? '<p class="error">' . h($errors[$k]) . '</p>' : ''; ?>
+<?php
+// Server check: only shown when something needs attention.
+$checks = [];
+if (PHP_VERSION_ID < 80100) $checks[] = 'PHP ' . PHP_VERSION . ' is too old. Potluck needs PHP 8.1 or newer.';
+if (!class_exists('finfo')) $checks[] = 'The fileinfo extension is missing, so photo uploads will fail.';
+if (!extension_loaded('gd')) $checks[] = 'The gd extension is missing. Uploads still work, but the server can\'t shrink or rotate photos the browser didn\'t.';
+if (!extension_loaded('openssl')) $checks[] = 'The openssl extension is missing, so encrypted SMTP connections will fail.';
+if (!cfg('base_url')) $checks[] = 'base_url isn\'t set in app/config.php. Set it before printing labels so QR codes use the right address.';
+if (!cfg('mail.from_email') && !cfg('mail.smtp_user')) $checks[] = 'Email isn\'t configured, so cooks won\'t receive their edit links.';
+?>
+<?php if ($checks): ?>
+  <div class="flash flash-warning">
+    <strong>Server check</strong>
+    <ul><?php foreach ($checks as $c): ?><li><?= h($c) ?></li><?php endforeach ?></ul>
+  </div>
+<?php endif ?>
 <h1>Events</h1>
 
 <?php if ($events): ?>
