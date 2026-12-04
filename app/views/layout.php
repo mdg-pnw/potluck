@@ -33,6 +33,9 @@
   <?php endforeach ?>
   <?= $content ?>
 </main>
+<?php if ($footer = trim((string) cfg('footer_html', ''))): ?>
+  <footer class="site-footer"><div class="wrap"><?= $footer /* trusted: set by the site owner in config.php */ ?></div></footer>
+<?php endif ?>
 <script src="<?= asset('qrcode.js') ?>"></script>
 <script src="<?= asset('app.js') ?>"></script>
 </body>

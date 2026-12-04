@@ -7,6 +7,7 @@ Settings live in `app/config.php`, a PHP file that returns an array. Copy `app/c
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `site_title` | string | `'Potluck'` | Shown in the browser tab and in the header outside an event. |
+| `footer_html` | string | `''` | Text shown at the bottom of every page except the printable label sheet. HTML is allowed and output as-is, so you can include links. Blank means no footer. |
 | `base_url` | string | `''` | Public address with no trailing slash, e.g. `https://potluck.example.com` or `https://example.com/potluck`. Used in emails and QR codes, and its path sets the app's URL prefix. Blank means detect from each request. |
 | `data_dir` | string | `app/../data` | Folder for all stored data. Must be writable by PHP. |
 | `timezone` | string | `'America/Los_Angeles'` | Any [PHP timezone](https://www.php.net/manual/en/timezones.php). Affects displayed times and log timestamps. |

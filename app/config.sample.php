@@ -6,6 +6,11 @@
 return [
     'site_title' => 'Potluck',
 
+    // Shown at the bottom of every page. HTML is allowed, so you can add links,
+    // e.g. 'Questions? <a href="mailto:host@example.com">Email the organizer</a>'.
+    // Only people who can edit this file can change it. Leave blank for no footer.
+    'footer_html' => '',
+
     // Public address of the app with no trailing slash, used in emails and QR codes.
     // Leave blank to detect it from the request.
     // Example: 'https://potluck.example.com' or 'https://example.com/potluck'

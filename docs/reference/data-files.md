@@ -56,7 +56,7 @@ data/
 |---|---|
 | `id` | 12 random characters. Also the folder name and the URL segment. |
 | `name` | Required. Up to 150 characters. |
-| `description` | Optional. Up to 4000 characters, shown with line breaks. |
+| `description` | Optional. Up to 4000 characters of plain text. HTML is shown as typed, not rendered, and line breaks are kept. |
 | `date` | Optional. `YYYY-MM-DD` or empty. |
 | `location` | Optional. Up to 200 characters. |
 | `open` | `true` while new contributions are accepted. |

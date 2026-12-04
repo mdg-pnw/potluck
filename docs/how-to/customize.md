@@ -28,6 +28,18 @@ The defaults are the nine major US food allergens. Many countries regulate a dif
 
 Set `site_title` in `app/config.php`. It appears in the browser tab and in the header on pages outside an event.
 
+## Add a footer
+
+Set `footer_html` in `app/config.php`. It appears at the bottom of every page except the printable label sheet:
+
+```php
+'footer_html' => 'Hosted by the Riverside Community Garden. Questions? <a href="mailto:host@example.com">Email the organizer</a>.',
+```
+
+HTML is allowed and isn't escaped, so links and simple formatting work. That's safe because only someone who can edit the config file can change it. Never put text from visitors into this setting. Leave it blank (`''`) for no footer.
+
+If your config file predates this setting, just add the line; the app treats a missing key as blank.
+
 ## Change the colors
 
 Colors are CSS variables at the top of `assets/style.css`:
